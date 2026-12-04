@@ -1,3 +1,5 @@
+import type { DocumentCategory } from '@/core/api/documents';
+
 export type TaskCategory = 'admin' | 'finance' | 'housing' | 'health' | 'practical';
 export type TaskPriority = 1 | 2 | 3; // 1=haute, 2=moyenne, 3=basse
 
@@ -13,6 +15,8 @@ export interface Task {
     daysUntilDeadline: number | null;
     isCompleted: boolean;
     priority: TaskPriority;
+    /** Set on a "scan your …" task: adding a document of this category completes it. */
+    documentCategory?: DocumentCategory | null;
 }
 
 /** A checklist tab: "all" or one of the categories served by GET /reference. */

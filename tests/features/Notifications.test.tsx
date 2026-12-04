@@ -95,6 +95,10 @@ describe("notification helpers", () => {
         expect(notificationLink(notification({ type: "invitation_accepted" }))).toBe("/org/invitations");
         expect(notificationLink(notification({ type: "organization_invitation" }))).toBeNull();
         expect(notificationLink(notification({ type: "something_new" }))).toBeNull();
+        expect(notificationLink(notification({ type: "document_expiring", data: { documentId: "doc-1" } }))).toBe(
+            "/documents?open=doc-1",
+        );
+        expect(notificationLink(notification({ type: "document_expired", data: {} }))).toBe("/documents");
     });
 
     it("formats recent dates relatively", () => {
