@@ -2,11 +2,12 @@ import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, MapPin } from "lucide-react";
-import { getDestination, getDestinationBudget, getDestinationGuide, type DestinationDetail } from "@/core/api/destinations";
+import { getDestination, getDestinationBudget, type DestinationDetail } from "@/core/api/destinations";
 import { DestinationFactsList } from "../components/detail/DestinationFactsList";
 import { useAuth } from "@/contexts/AuthContext";
 import { BudgetBreakdown } from "@/features/budget/components/BudgetBreakdown";
 import { GuideContent } from "@/features/guide/components/GuideContent";
+import { useDestinationGuide } from "@/features/guide/hooks/useDestinationGuide";
 
 export default function DestinationDetailPage() {
     const { id } = useParams<{ id: string }>();
@@ -21,12 +22,7 @@ export default function DestinationDetailPage() {
         enabled: !!id && !!destination?.hasBudget,
         retry: false,
     });
-    const guide = useQuery({
-        queryKey: ["guide", id],
-        queryFn: async () => (await getDestinationGuide(id!)).data.data,
-        enabled: !!id && !!destination?.hasGuide,
-        retry: false,
-    });
+    const guide = useDestinationGuide(id, { enabled: !!destination?.hasGuide, retry: false });
 
     useEffect(() => {
         if (!id) return;

@@ -1,19 +1,18 @@
-import { useQuery } from "@tanstack/react-query";
 import { Map } from "lucide-react";
-import { getDestinationGuide } from "@/core/api/destinations";
+import { useTranslation } from "react-i18next";
 import { getApiErrorMessage } from "@/core/api/errors";
 import { useActiveMobility } from "@/core/hooks/useActiveMobility";
 import { NoMobilityState } from "@/features/dashboard/components/NoMobilityState";
 import { GuideContent } from "../components/GuideContent";
+import { TipsSection } from "../components/TipsSection";
+import { useDestinationGuide } from "../hooks/useDestinationGuide";
+import { useDestinationTips } from "../hooks/useDestinationTips";
 
 export default function GuidePage() {
     const { mobility, destination, isLoading, hasNoMobility } = useActiveMobility();
-    const guide = useQuery({
-        queryKey: ["guide", mobility?.destinationId],
-        queryFn: async () => (await getDestinationGuide(mobility!.destinationId)).data.data,
-        enabled: !!mobility,
-        staleTime: 1000 * 60 * 60,
-    });
+    const { t } = useTranslation();
+    const guide = useDestinationGuide(mobility?.destinationId);
+    const tips = useDestinationTips(mobility?.destinationId);
 
     if (hasNoMobility) return <NoMobilityState message="Configure ta mobilité pour découvrir le guide de ta destination." />;
 
@@ -33,7 +32,15 @@ export default function GuidePage() {
                         {getApiErrorMessage(guide.error, "Pas encore de guide pour cette destination.")}
                     </p>
                 ) : (
-                    <GuideContent guide={guide.data} />
+                    <div className="space-y-4">
+                        <GuideContent guide={guide.data} />
+                        <TipsSection
+                            title={t("ai_content.cultural_tips_title")}
+                            tips={tips.data?.cultural}
+                            isLoading={tips.isLoading}
+                            error={tips.error}
+                        />
+                    </div>
                 )}
             </div>
         </div>

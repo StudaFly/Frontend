@@ -6,6 +6,7 @@ import { getProgress } from "@/core/api/mobilities";
 import type { TimelineTask } from "@/core/api/timeline";
 import { useActiveMobility } from "@/core/hooks/useActiveMobility";
 import { useReference } from "@/core/hooks/useReference";
+import { DailyTipCard } from "../components/DailyTipCard";
 import { NoMobilityState } from "../components/NoMobilityState";
 
 // Visual style only: labels and figures come from the API.
@@ -102,6 +103,8 @@ export default function DashboardPage() {
             </div>
 
             <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 lg:grid-cols-2">
+                <DailyTipCard mobilityId={mobility.id} />
+
                 <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
                     <div className="mb-4 flex items-center justify-between">
                         <h2 className="font-heading text-xl font-bold text-primary-dark">⚡ À faire en priorité</h2>

@@ -1,9 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Wallet } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { getDestinationBudget } from "@/core/api/destinations";
 import { getApiErrorMessage } from "@/core/api/errors";
 import { useActiveMobility } from "@/core/hooks/useActiveMobility";
 import { NoMobilityState } from "@/features/dashboard/components/NoMobilityState";
+import { TipsSection } from "@/features/guide/components/TipsSection";
+import { useDestinationTips } from "@/features/guide/hooks/useDestinationTips";
 import { BudgetBreakdown } from "../components/BudgetBreakdown";
 
 export default function BudgetPage() {
@@ -13,6 +16,8 @@ export default function BudgetPage() {
         queryFn: async () => (await getDestinationBudget(mobility!.destinationId)).data.data,
         enabled: !!mobility,
     });
+    const { t } = useTranslation();
+    const tips = useDestinationTips(mobility?.destinationId);
 
     if (hasNoMobility) return <NoMobilityState message="Configure ta mobilité pour estimer ton budget sur place." />;
 
@@ -31,7 +36,15 @@ export default function BudgetPage() {
                         {getApiErrorMessage(budget.error, "Pas encore d'estimation pour cette destination.")}
                     </p>
                 ) : (
-                    <BudgetBreakdown budget={budget.data} months={mobility?.stayMonths} />
+                    <div className="space-y-4">
+                        <BudgetBreakdown budget={budget.data} months={mobility?.stayMonths} />
+                        <TipsSection
+                            title={t("ai_content.saving_tips_title")}
+                            tips={tips.data?.saving}
+                            isLoading={tips.isLoading}
+                            error={tips.error}
+                        />
+                    </div>
                 )}
             </div>
         </div>

@@ -1,5 +1,6 @@
 import { BookOpen, HeartPulse, Home, Info, Palette, Phone, TrainFront, type LucideIcon } from "lucide-react";
 import type { DestinationGuide } from "@/core/api/destinations";
+import { AiContentNotice } from "./AiContentNotice";
 
 const SECTION_ICONS: Record<string, LucideIcon> = {
     overview: Info,
@@ -14,6 +15,7 @@ const PHONE_NUMBER = /^\+?[\d\s.-]{2,}$/;
 export function GuideContent({ guide }: { guide: DestinationGuide }) {
     return (
         <div className="space-y-4">
+            <AiContentNotice source={guide.source} />
             {guide.sections.map((section) => {
                 const Icon = SECTION_ICONS[section.key] ?? BookOpen;
                 return (
