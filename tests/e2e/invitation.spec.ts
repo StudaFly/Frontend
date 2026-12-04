@@ -27,15 +27,15 @@ test.describe('Invitation → consent → enrollment', () => {
                 email: USER.email,
                 status: 'pending',
                 expiresAt: '2030-01-01T00:00:00Z',
-                sharedWithSchool: ['profile', 'mobilities', 'progress', 'document_status'],
-                neverShared: ['document_content'],
+                sharedWithSchool: ['profile', 'mobilities', 'progress'],
+                neverShared: ['documents'],
             });
         });
 
         await page.goto(`/invitations/${TOKEN}`);
 
         await expect(page.getByText('École Démo pourra voir :')).toBeVisible();
-        await expect(page.getByText(/Le contenu de tes documents/)).toBeVisible();
+        await expect(page.getByText(/ni leur contenu, ni leur liste/)).toBeVisible();
         await page.getByRole('button', { name: /j'accepte et je rejoins école démo/i }).click();
 
         await expect(page).toHaveURL(/\/profile$/);
@@ -54,7 +54,7 @@ test.describe('Invitation → consent → enrollment', () => {
                 status: 'pending',
                 expiresAt: '2030-01-01T00:00:00Z',
                 sharedWithSchool: ['profile'],
-                neverShared: ['document_content'],
+                neverShared: ['documents'],
             }),
         );
 
