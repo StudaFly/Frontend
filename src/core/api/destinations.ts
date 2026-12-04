@@ -28,6 +28,9 @@ export interface DestinationDetail extends Destination {
 
 export type BudgetCategoryKey = 'housing' | 'food' | 'transport' | 'leisure';
 
+/** `standard` is the reference data; `economy` and `comfort` scale each category (no AI). */
+export type BudgetLifestyle = 'economy' | 'standard' | 'comfort';
+
 export interface BudgetCategory {
     key: BudgetCategoryKey;
     label: string;
@@ -41,6 +44,7 @@ export interface BudgetEstimate {
     destinationId: string;
     city: string;
     country: string;
+    lifestyle: BudgetLifestyle;
     monthlyTotalMin: number;
     monthlyTotalMax: number;
     currency: string;
@@ -84,8 +88,8 @@ export const getDestinations = (query?: string) =>
 export const getDestination = (id: string) =>
     apiClient.get<ApiResponse<DestinationDetail>>(`/destinations/${id}`);
 
-export const getDestinationBudget = (id: string) =>
-    apiClient.get<ApiResponse<BudgetEstimate>>(`/destinations/${id}/budget`);
+export const getDestinationBudget = (id: string, lifestyle: BudgetLifestyle) =>
+    apiClient.get<ApiResponse<BudgetEstimate>>(`/destinations/${id}/budget`, { params: { lifestyle } });
 
 /** Saving and cultural tips (GET /destinations/{id}/tips), empty lists when none exist. */
 export interface DestinationTips {

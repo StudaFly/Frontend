@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, MapPin } from "lucide-react";
-import { getDestination, getDestinationBudget, type DestinationDetail } from "@/core/api/destinations";
+import { getDestination, type DestinationDetail } from "@/core/api/destinations";
 import { DestinationFactsList } from "../components/detail/DestinationFactsList";
 import { useAuth } from "@/contexts/AuthContext";
 import { BudgetBreakdown } from "@/features/budget/components/BudgetBreakdown";
+import { useDestinationBudget } from "@/features/budget/hooks/useDestinationBudget";
 import { GuideContent } from "@/features/guide/components/GuideContent";
 import { useDestinationGuide } from "@/features/guide/hooks/useDestinationGuide";
 
@@ -15,13 +15,8 @@ export default function DestinationDetailPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const { isAuthenticated } = useAuth();
-    const budget = useQuery({
-        queryKey: ["budget", id],
-        queryFn: async () => (await getDestinationBudget(id!)).data.data,
-        // The API says whether reference data exists: no call (and no 404) otherwise.
-        enabled: !!id && !!destination?.hasBudget,
-        retry: false,
-    });
+    // The API says whether reference data exists: no call (and no 404) otherwise.
+    const budget = useDestinationBudget(id, "standard", { enabled: !!destination?.hasBudget, retry: false });
     const guide = useDestinationGuide(id, { enabled: !!destination?.hasGuide, retry: false });
 
     useEffect(() => {

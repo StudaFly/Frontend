@@ -1,4 +1,5 @@
 import { Home, PartyPopper, TrainFront, UtensilsCrossed, Wallet, type LucideIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type { BudgetCategoryKey, BudgetEstimate } from "@/core/api/destinations";
 import { formatEuros } from "@/core/utils/dates";
 
@@ -19,10 +20,14 @@ interface BudgetBreakdownProps {
 export function BudgetBreakdown({ budget, months }: BudgetBreakdownProps) {
     const scaleMax = Math.max(...budget.breakdown.map((c) => c.amountMax), 0);
     const totalMax = budget.breakdown.reduce((sum, c) => sum + c.amountMax, 0);
+    const { t } = useTranslation();
 
     return (
         <div className="space-y-6">
             <div className="text-center">
+                <span className="inline-block rounded-full bg-secondary/20 px-2 py-0.5 text-xs font-semibold text-primary-dark">
+                    {t("budget_lifestyle.estimate")}
+                </span>
                 <p className="text-sm font-medium text-gray-500">Budget mensuel estimé</p>
                 <p className="font-heading text-4xl font-bold text-primary-dark">
                     {formatEuros(budget.monthlyTotalMin, budget.monthlyTotalMax, budget.currency)}
