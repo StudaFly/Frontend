@@ -12,7 +12,7 @@ export function DestinationsGrid() {
     const { data: stats } = usePublicStats();
 
     useEffect(() => {
-        getDestinations().then(({ data }) => setDestinations(data.data)).catch(() => {});
+        getDestinations().then(({ data }) => setDestinations(Array.isArray(data?.data) ? data.data : [])).catch(() => {});
     }, []);
 
     return (
