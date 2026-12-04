@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarClock, ClipboardCheck, Clock, Map, Wallet, type LucideIcon } from "lucide-react";
+import { CalendarClock, ClipboardCheck, Clock, Map, PlaneTakeoff, Wallet, type LucideIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { getProgress } from "@/core/api/mobilities";
 import type { TimelineTask } from "@/core/api/timeline";
@@ -18,11 +19,12 @@ const CATEGORY_COLORS: Record<TimelineTask["category"], string> = {
     practical: "#EC4899",
 };
 
-const QUICK_LINKS: { to: string; label: string; icon: LucideIcon }[] = [
-    { to: "/timeline", label: "Timeline", icon: Clock },
-    { to: "/checklist", label: "Checklist", icon: ClipboardCheck },
-    { to: "/budget", label: "Budget", icon: Wallet },
-    { to: "/guide", label: "Guide", icon: Map },
+const QUICK_LINKS: { to: string; labelKey: string; icon: LucideIcon }[] = [
+    { to: "/timeline", labelKey: "navbar.timeline", icon: Clock },
+    { to: "/checklist", labelKey: "navbar.checklist", icon: ClipboardCheck },
+    { to: "/budget", labelKey: "navbar.budget", icon: Wallet },
+    { to: "/guide", labelKey: "navbar.guide", icon: Map },
+    { to: "/jourj", labelKey: "navbar.jourj", icon: PlaneTakeoff },
 ];
 
 /** `days` is computed by the backend (TaskRead.daysUntilDeadline). */
@@ -37,6 +39,7 @@ export default function DashboardPage() {
     const { user } = useAuth();
     const { mobility, destination, isLoading, hasNoMobility } = useActiveMobility();
     const { mobilityTypeLabel } = useReference();
+    const { t } = useTranslation();
     const progress = useQuery({
         queryKey: ["progress", mobility?.id],
         queryFn: async () => (await getProgress(mobility!.id)).data.data,
@@ -156,14 +159,14 @@ export default function DashboardPage() {
                     </ul>
                 </section>
 
-                <nav className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-2" aria-label="Accès rapides">
-                    {QUICK_LINKS.map(({ to, label, icon: Icon }) => (
+                <nav className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:col-span-2" aria-label="Accès rapides">
+                    {QUICK_LINKS.map(({ to, labelKey, icon: Icon }) => (
                         <Link
                             key={to}
                             to={to}
                             className="flex items-center gap-3 rounded-xl bg-white p-4 font-semibold text-primary-dark shadow-sm ring-1 ring-slate-100 transition-colors hover:bg-gray-50"
                         >
-                            <Icon className="h-5 w-5 text-secondary" aria-hidden /> {label}
+                            <Icon className="h-5 w-5 text-secondary" aria-hidden /> {t(labelKey)}
                         </Link>
                     ))}
                 </nav>

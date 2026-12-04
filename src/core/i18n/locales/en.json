@@ -5,6 +5,7 @@
         "checklist": "Checklist",
         "budget": "Budget",
         "guide": "Guide",
+        "jourj": "Departure day",
         "home": "Home",
         "destinations": "Destinations",
         "about": "About",
@@ -231,5 +232,32 @@
         "notice": "Written with the help of AI: check the official information.",
         "loading": "Loading tips…",
         "error": "Unable to load the tips."
+    },
+    "budget_lifestyle": {
+        "label": "Lifestyle",
+        "economy": "Thrifty",
+        "standard": "Standard",
+        "comfort": "Comfort",
+        "estimate": "Estimate",
+        "updating": "Updating the budget…"
+    },
+    "jourj": {
+        "kicker": "Departure day mode",
+        "title": "Departure day",
+        "subtitle": "The steps of your last 48 hours before departure, to tick off as you go.",
+        "loading": "Loading your departure plan…",
+        "error": "Couldn't load your departure plan.",
+        "no_mobility": "Set up your mobility to prepare your departure day.",
+        "progress": "{{done}} of {{total}} steps done",
+        "progress_label": "Departure day progress",
+        "past": "Overdue",
+        "preview_title": "Your departure day plan, to follow during your last 2 days",
+        "preview_days_one": "Departure in {{count}} day: you can already have a look.",
+        "preview_days_other": "Departure in {{count}} days: you can already have a look.",
+        "windows": {
+            "today": "Today",
+            "tomorrow": "Tomorrow",
+            "later": "In 48 hours or more"
+        }
     }
 }

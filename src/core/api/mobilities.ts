@@ -70,3 +70,29 @@ export interface DailyTip {
 
 export const getDailyTip = (id: string, locale: ApiLocale) =>
     apiClient.get<ApiResponse<DailyTip>>(`/mobilities/${id}/daily-tip`, { params: { locale } });
+
+/** GET /mobilities/{id}/departure-plan — Jour J steps, `dueAt` computed by the backend. */
+export type DeparturePlanSource = 'ai' | 'template';
+
+export interface DeparturePlanStep {
+    /** Stable between calls: used to remember the ticked steps. */
+    id: string;
+    title: string;
+    description: string;
+    category: TimelineTask['category'];
+    hoursBeforeDeparture: number;
+    /** `departureAt` minus `hoursBeforeDeparture`. */
+    dueAt: string;
+}
+
+export interface DeparturePlan {
+    locale: ApiLocale;
+    source: DeparturePlanSource;
+    departureDate: string;
+    /** Departure day at 12:00, sent as UTC: read as the local time of that day. */
+    departureAt: string;
+    steps: DeparturePlanStep[];
+}
+
+export const getDeparturePlan = (id: string, locale: ApiLocale) =>
+    apiClient.get<ApiResponse<DeparturePlan>>(`/mobilities/${id}/departure-plan`, { params: { locale } });

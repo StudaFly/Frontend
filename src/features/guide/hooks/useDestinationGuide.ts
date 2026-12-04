@@ -13,7 +13,7 @@ export function useDestinationGuide(destinationId: string | undefined, options: 
         queryKey: guideQueryKey(destinationId, locale),
         queryFn: async () => (await getDestinationGuide(destinationId!, locale)).data.data,
         enabled: !!destinationId && (options.enabled ?? true),
-        retry: options.retry,
+        ...(options.retry !== undefined && { retry: options.retry }),
         staleTime: 1000 * 60 * 60,
     });
 }

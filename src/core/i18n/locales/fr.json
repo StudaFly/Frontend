@@ -5,6 +5,7 @@
         "checklist": "Checklist",
         "budget": "Budget",
         "guide": "Guide",
+        "jourj": "Jour J",
         "home": "Accueil",
         "destinations": "Destinations",
         "about": "À propos",
@@ -231,5 +232,32 @@
         "notice": "Contenu rédigé avec l'aide de l'IA, vérifie les informations officielles.",
         "loading": "Chargement des conseils…",
         "error": "Impossible de charger les conseils."
+    },
+    "budget_lifestyle": {
+        "label": "Style de vie",
+        "economy": "Économique",
+        "standard": "Standard",
+        "comfort": "Confort",
+        "estimate": "Estimation",
+        "updating": "Mise à jour du budget…"
+    },
+    "jourj": {
+        "kicker": "Mode Jour J",
+        "title": "Jour J",
+        "subtitle": "Les étapes de tes dernières 48 heures avant le départ, à cocher au fur et à mesure.",
+        "loading": "Chargement de ton plan de départ…",
+        "error": "Impossible de charger ton plan de départ.",
+        "no_mobility": "Configure ta mobilité pour préparer ton Jour J.",
+        "progress": "{{done}} sur {{total}} étapes faites",
+        "progress_label": "Avancement du Jour J",
+        "past": "Échéance passée",
+        "preview_title": "Ton plan Jour J, à suivre dans les 2 derniers jours",
+        "preview_days_one": "Départ dans {{count}} jour : tu peux déjà le parcourir.",
+        "preview_days_other": "Départ dans {{count}} jours : tu peux déjà le parcourir.",
+        "windows": {
+            "today": "Aujourd'hui",
+            "tomorrow": "Demain",
+            "later": "Dans 48 h et plus"
+        }
     }
 }

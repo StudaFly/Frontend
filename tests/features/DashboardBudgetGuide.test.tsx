@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import type { ReactElement } from "react";
@@ -84,6 +84,15 @@ describe("student pages", () => {
         expect(screen.queryByText("Passeport")).not.toBeInTheDocument();
         expect(await screen.findByText("Scanne ton passeport.")).toBeInTheDocument();
         expect(getDailyTip).toHaveBeenCalledWith("m1", "fr");
+        const shortcuts = screen.getByRole("navigation", { name: "Accès rapides" });
+        expect(within(shortcuts).getByRole("link", { name: "Jour J" })).toHaveAttribute("href", "/jourj");
+        expect(within(shortcuts).getAllByRole("link").map((link) => link.textContent?.trim())).toEqual([
+            "Timeline",
+            "Checklist",
+            "Budget",
+            "Guide",
+            "Jour J",
+        ]);
     });
 
     it("dashboard hides the daily tip when there is none", async () => {
@@ -124,7 +133,8 @@ describe("student pages", () => {
         renderPage(<BudgetPage />);
 
         expect(await screen.findByText("Logement")).toBeInTheDocument();
-        expect(getDestinationBudget).toHaveBeenCalledWith("d1");
+        expect(getDestinationBudget).toHaveBeenCalledWith("d1", "standard");
+        expect(screen.getByText("Estimation")).toBeInTheDocument();
         expect(screen.getByText(/sur 6 mois/)).toBeInTheDocument();
         expect(await screen.findByRole("region", { name: "Conseils pour économiser" })).toHaveTextContent("Achète une carte jeune");
         expect(getDestinationTips).toHaveBeenCalledWith("d1", "fr");
