@@ -223,5 +223,13 @@
         "filter_all": "All",
         "filter_unread": "Unread ({{count}})",
         "bell_label_unread": "Notifications ({{count}} unread)"
+    },
+    "ai_content": {
+        "daily_tip_title": "Tip of the day",
+        "cultural_tips_title": "Cultural tips",
+        "saving_tips_title": "Tips to save money",
+        "notice": "Written with the help of AI: check the official information.",
+        "loading": "Loading tips…",
+        "error": "Unable to load the tips."
     }
 }

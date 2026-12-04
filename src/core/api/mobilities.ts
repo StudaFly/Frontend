@@ -1,4 +1,5 @@
 import apiClient from './client';
+import type { ApiLocale } from '@/core/i18n/apiLocale';
 import type { ApiResponse } from './types';
 
 import type { TimelineTask } from './timeline';
@@ -60,3 +61,12 @@ export const updateMobility = (id: string, payload: Partial<Mobility>) =>
 
 export const deleteMobility = (id: string) =>
     apiClient.delete(`/mobilities/${id}`);
+
+/** GET /mobilities/{id}/daily-tip — same tip all day, `null` when no tips exist yet. */
+export interface DailyTip {
+    locale: ApiLocale;
+    tip: string | null;
+}
+
+export const getDailyTip = (id: string, locale: ApiLocale) =>
+    apiClient.get<ApiResponse<DailyTip>>(`/mobilities/${id}/daily-tip`, { params: { locale } });

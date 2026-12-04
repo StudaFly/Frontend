@@ -223,5 +223,13 @@
         "filter_all": "Toutes",
         "filter_unread": "Non lues ({{count}})",
         "bell_label_unread": "Notifications ({{count}} non lues)"
+    },
+    "ai_content": {
+        "daily_tip_title": "Conseil du jour",
+        "cultural_tips_title": "Conseils culturels",
+        "saving_tips_title": "Conseils pour économiser",
+        "notice": "Contenu rédigé avec l'aide de l'IA, vérifie les informations officielles.",
+        "loading": "Chargement des conseils…",
+        "error": "Impossible de charger les conseils."
     }
 }
