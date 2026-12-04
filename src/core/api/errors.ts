@@ -18,3 +18,7 @@ export function getApiErrorMessage(err: unknown, fallback = "Une erreur est surv
     if (!err.response) return "Impossible de joindre le serveur. Vérifie ta connexion.";
     return err.response.data?.error?.message ?? fallback;
 }
+
+export function getApiErrorStatus(err: unknown): number | undefined {
+    return axios.isAxiosError(err) ? err.response?.status : undefined;
+}

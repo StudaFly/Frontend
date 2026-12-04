@@ -21,6 +21,7 @@ const DashboardPage = lazy(() => import("@/features/dashboard/pages/DashboardPag
 const CreateMobilityPage = lazy(() => import("@/features/mobility/pages/CreateMobilityPage"));
 const BudgetPage = lazy(() => import("@/features/budget/pages/BudgetPage"));
 const GuidePage = lazy(() => import("@/features/guide/pages/GuidePage"));
+const DocumentsPage = lazy(() => import("@/features/documents/pages/DocumentsPage"));
 const InvitationPage = lazy(() => import("@/features/invitations/pages/InvitationPage"));
 const NotFoundPage = lazy(() => import("@/features/errors/pages/NotFoundPage"));
 
@@ -77,6 +78,7 @@ export const router = createBrowserRouter([
                     { path: "/timeline", element: withSuspense(<TimelinePage />) },
                     { path: "/budget", element: withSuspense(<BudgetPage />) },
                     { path: "/guide", element: withSuspense(<GuidePage />) },
+                    { path: "/documents", element: withSuspense(<DocumentsPage />) },
                     { path: "/profile", element: withSuspense(<ProfilePage />) },
                     { path: "/notifications", element: withSuspense(<NotificationsPage />) },
                 ],

@@ -35,7 +35,7 @@ describe("MyOrganizationCard", () => {
 
     it("shows the consent screen before joining with a school code", async () => {
         vi.mocked(previewByCode).mockResolvedValue({
-            data: { data: { organization: SCHOOL, sharedWithSchool: ["profile", "progress"], neverShared: ["document_content"] } },
+            data: { data: { organization: SCHOOL, sharedWithSchool: ["profile", "progress"], neverShared: ["documents"] } },
         } as never);
         vi.mocked(joinOrganization).mockResolvedValue({ data: { data: SCHOOL } } as never);
         const user = userEvent.setup();
@@ -45,7 +45,7 @@ describe("MyOrganizationCard", () => {
         await user.click(screen.getByRole("button", { name: "Continuer" }));
 
         expect(await screen.findByText("École Démo pourra voir :")).toBeInTheDocument();
-        expect(screen.getByText(/Le contenu de tes documents/)).toBeInTheDocument();
+        expect(screen.getByText(/ni leur contenu, ni leur liste/)).toBeInTheDocument();
         expect(joinOrganization).not.toHaveBeenCalled();
 
         await user.click(screen.getByRole("button", { name: /j'accepte et je rejoins/i }));

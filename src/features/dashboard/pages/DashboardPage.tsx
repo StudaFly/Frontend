@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarClock, ClipboardCheck, Clock, Map, Wallet, type LucideIcon } from "lucide-react";
+import { CalendarClock, ClipboardCheck, Clock, FolderLock, Map, Wallet, type LucideIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { getProgress } from "@/core/api/mobilities";
 import type { TimelineTask } from "@/core/api/timeline";
@@ -20,6 +20,7 @@ const CATEGORY_COLORS: Record<TimelineTask["category"], string> = {
 const QUICK_LINKS: { to: string; label: string; icon: LucideIcon }[] = [
     { to: "/timeline", label: "Timeline", icon: Clock },
     { to: "/checklist", label: "Checklist", icon: ClipboardCheck },
+    { to: "/documents", label: "Documents", icon: FolderLock },
     { to: "/budget", label: "Budget", icon: Wallet },
     { to: "/guide", label: "Guide", icon: Map },
 ];

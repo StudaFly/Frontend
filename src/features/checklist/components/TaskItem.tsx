@@ -5,6 +5,7 @@ import { TaskCheckbox } from './TaskCheckbox';
 import { TaskPriorityBadge } from './TaskPriorityBadge';
 import { TaskDeadlineBadge } from './TaskDeadlineBadge';
 import { TaskDescription } from './TaskDescription';
+import { TaskDocuments } from '@/features/documents';
 import type { Task } from '../types/task';
 
 interface TaskItemProps {
@@ -20,6 +21,8 @@ export function TaskItem({ task, onToggle }: TaskItemProps) {
     const title = task.title;
     const description = task.description ?? '';
     const hasDescription = description.length > 0;
+    // A "scan your …" task opens on its documents even without a description.
+    const expandable = hasDescription || !!task.documentCategory;
 
     const borderClass = task.isCompleted
         ? 'border-l-4 border-l-secondary'
@@ -31,16 +34,16 @@ export function TaskItem({ task, onToggle }: TaskItemProps) {
         >
             {/* Main row */}
             <div
-                role={hasDescription ? 'button' : undefined}
-                tabIndex={hasDescription ? 0 : undefined}
-                onClick={() => hasDescription && setIsOpen((o) => !o)}
+                role={expandable ? 'button' : undefined}
+                tabIndex={expandable ? 0 : undefined}
+                onClick={() => expandable && setIsOpen((o) => !o)}
                 onKeyDown={(e) => {
-                    if (hasDescription && (e.key === 'Enter' || e.key === ' ')) {
+                    if (expandable && (e.key === 'Enter' || e.key === ' ')) {
                         e.preventDefault();
                         setIsOpen((o) => !o);
                     }
                 }}
-                className={`flex items-center gap-4 px-5 py-4 ${hasDescription ? 'cursor-pointer select-none' : ''}`}
+                className={`flex items-center gap-4 px-5 py-4 ${expandable ? 'cursor-pointer select-none' : ''}`}
             >
                 <TaskCheckbox
                     isCompleted={task.isCompleted}
@@ -63,7 +66,7 @@ export function TaskItem({ task, onToggle }: TaskItemProps) {
 
                 <TaskPriorityBadge priority={task.priority} />
 
-                {hasDescription && (
+                {expandable && (
                     <ChevronDown
                         size={16}
                         className={`flex-shrink-0 text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
@@ -73,6 +76,7 @@ export function TaskItem({ task, onToggle }: TaskItemProps) {
 
             {/* Expandable description */}
             {hasDescription && isOpen && <TaskDescription description={description} />}
+            {expandable && isOpen && <TaskDocuments mobilityId={task.mobilityId} task={task} />}
         </div>
     );
 }

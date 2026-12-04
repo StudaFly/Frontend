@@ -63,9 +63,8 @@ export const SHARED_DATA_LABELS: Record<string, string> = {
     mobilities: "Tes mobilités (destination, dates, type)",
     tasks: "Tes tâches et leur échéance",
     progress: "Ta progression",
-    document_status: "Le statut de tes documents (déposé ou manquant, catégorie, date)",
     staff_notes: "Des notes internes que l'équipe RI peut prendre sur ton suivi",
-    document_content: "Le contenu de tes documents (passeport, visa…)",
+    documents: "Tes documents : ni leur contenu, ni leur liste (passeport, visa…)",
 };
 
 export const formatDate = (value: string | null | undefined) =>
