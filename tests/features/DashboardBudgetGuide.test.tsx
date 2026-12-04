@@ -10,11 +10,17 @@ import GuidePage from "@/features/guide/pages/GuidePage";
 const active = vi.hoisted(() => ({ value: {} as Record<string, unknown> }));
 vi.mock("@/core/hooks/useActiveMobility", () => ({ useActiveMobility: () => active.value }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ user: { firstName: "Lucas" } }) }));
-vi.mock("@/core/api/mobilities", () => ({ getProgress: vi.fn() }));
-vi.mock("@/core/api/destinations", () => ({ getDestinationBudget: vi.fn(), getDestinationGuide: vi.fn() }));
+vi.mock("@/core/api/mobilities", () => ({ getProgress: vi.fn(), getDailyTip: vi.fn() }));
+vi.mock("@/core/api/destinations", () => ({
+    getDestinationBudget: vi.fn(),
+    getDestinationGuide: vi.fn(),
+    getDestinationTips: vi.fn(),
+}));
 
-import { getProgress } from "@/core/api/mobilities";
-import { getDestinationBudget, getDestinationGuide } from "@/core/api/destinations";
+import { getDailyTip, getProgress } from "@/core/api/mobilities";
+import { getDestinationBudget, getDestinationGuide, getDestinationTips } from "@/core/api/destinations";
+
+const TIPS = { locale: "fr", saving: ["Achète une carte jeune"], cultural: ["On dîne tard en Espagne"] };
 
 const inDays = (days: number) => {
     const d = new Date();
@@ -42,6 +48,8 @@ describe("student pages", () => {
             isLoading: false,
             hasNoMobility: false,
         };
+        vi.mocked(getDestinationTips).mockResolvedValue({ data: { data: TIPS } } as never);
+        vi.mocked(getDailyTip).mockResolvedValue({ data: { data: { locale: "fr", tip: "Scanne ton passeport." } } } as never);
     });
 
     it("dashboard shows countdown, progress and next deadlines", async () => {
@@ -74,6 +82,22 @@ describe("student pages", () => {
         expect(screen.getByText("33%")).toBeInTheDocument();
         expect(screen.getByText("Dans 5 jours")).toBeInTheDocument();
         expect(screen.queryByText("Passeport")).not.toBeInTheDocument();
+        expect(await screen.findByText("Scanne ton passeport.")).toBeInTheDocument();
+        expect(getDailyTip).toHaveBeenCalledWith("m1", "fr");
+    });
+
+    it("dashboard hides the daily tip when there is none", async () => {
+        vi.mocked(getDailyTip).mockResolvedValue({ data: { data: { locale: "fr", tip: null } } } as never);
+        vi.mocked(getProgress).mockResolvedValue({
+            data: {
+                data: { mobilityId: "m1", totalTasks: 0, completedTasks: 0, percent: 0, daysUntilDeparture: 47, overdueTasks: 0, byCategory: [], nextTasks: [] },
+            },
+        } as never);
+        renderPage(<DashboardPage />);
+
+        expect(await screen.findByText("Aucune échéance à venir. Bravo ! 🎉")).toBeInTheDocument();
+        await vi.waitFor(() => expect(getDailyTip).toHaveBeenCalled());
+        expect(screen.queryByText("Conseil du jour")).not.toBeInTheDocument();
     });
 
     it("invites to create a mobility when there is none", () => {
@@ -102,6 +126,9 @@ describe("student pages", () => {
         expect(await screen.findByText("Logement")).toBeInTheDocument();
         expect(getDestinationBudget).toHaveBeenCalledWith("d1");
         expect(screen.getByText(/sur 6 mois/)).toBeInTheDocument();
+        expect(await screen.findByRole("region", { name: "Conseils pour économiser" })).toHaveTextContent("Achète une carte jeune");
+        expect(getDestinationTips).toHaveBeenCalledWith("d1", "fr");
+        expect(screen.queryByText("On dîne tard en Espagne")).not.toBeInTheDocument();
     });
 
     it("guide page shows sections and callable contacts", async () => {
@@ -111,6 +138,8 @@ describe("student pages", () => {
                     destinationId: "d1",
                     city: "Barcelone",
                     country: "Espagne",
+                    locale: "fr",
+                    source: "curated",
                     sections: [{ key: "transport", title: "Transports", content: "T-Casual" }],
                     tips: ["Menu del día"],
                     keySteps: [{ title: "Visa", description: "Préparer le dossier", timing: "-4 mois" }],
@@ -125,5 +154,33 @@ describe("student pages", () => {
         expect(screen.getByText("Menu del día")).toBeInTheDocument();
         expect(screen.getByRole("link", { name: /112/ })).toHaveAttribute("href", "tel:112");
         expect(screen.getByText("Préparer le dossier")).toBeInTheDocument();
+        expect(getDestinationGuide).toHaveBeenCalledWith("d1", "fr");
+        expect(await screen.findByRole("region", { name: "Conseils culturels" })).toHaveTextContent("On dîne tard en Espagne");
+        expect(screen.queryByRole("note")).not.toBeInTheDocument();
+    });
+
+    it("guide page flags AI content", async () => {
+        vi.mocked(getDestinationGuide).mockResolvedValue({
+            data: {
+                data: {
+                    destinationId: "d1",
+                    city: "Barcelone",
+                    country: "Espagne",
+                    locale: "fr",
+                    source: "mixed",
+                    sections: [{ key: "health", title: "Santé", content: "Demande ta carte européenne." }],
+                    tips: [],
+                    keySteps: [],
+                    emergencyContacts: {},
+                    usefulApps: [],
+                },
+            },
+        } as never);
+        vi.mocked(getDestinationTips).mockResolvedValue({ data: { data: { locale: "fr", saving: [], cultural: [] } } } as never);
+        renderPage(<GuidePage />);
+
+        expect(await screen.findByRole("note")).toHaveTextContent("vérifie les informations officielles");
+        await vi.waitFor(() => expect(getDestinationTips).toHaveBeenCalled());
+        expect(screen.queryByRole("region", { name: "Conseils culturels" })).not.toBeInTheDocument();
     });
 });
