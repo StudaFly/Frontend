@@ -7,6 +7,6 @@ describe("visibleNavItems", () => {
     });
 
     it("shows the student space once logged in", () => {
-        expect(visibleNavItems(true)).toEqual(["destinations", "dashboard", "timeline", "checklist", "budget", "guide"]);
+        expect(visibleNavItems(true)).toEqual(["destinations", "dashboard", "timeline", "checklist", "documents", "budget", "guide"]);
     });
 });

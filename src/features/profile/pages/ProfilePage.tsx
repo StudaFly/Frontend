@@ -5,8 +5,8 @@ import { Download, Edit2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth, type User } from "@/contexts/AuthContext";
 import { toSessionUser } from "@/contexts/sessionUser";
-import { getApiErrorMessage } from "@/core/api/errors";
-import { deleteMe, exportMe, updateMe } from "@/core/api/users";
+import { getApiErrorMessage, getApiErrorStatus } from "@/core/api/errors";
+import { deleteMe, exportArchive, updateMe } from "@/core/api/users";
 import { useActiveMobility } from "@/core/hooks/useActiveMobility";
 import { useReference } from "@/core/hooks/useReference";
 import { ProfileCover } from "../components/ProfileCover";
@@ -21,6 +21,7 @@ export default function ProfilePage() {
     const { mobility, destination, isLoading: isMobilityLoading } = useActiveMobility();
     const { avatarEmojis } = useReference();
     const [isEditing, setIsEditing] = useState(false);
+    const [exporting, setExporting] = useState(false);
     const [draft, setDraft] = useState<User | null>(user);
 
     const save = useMutation({
@@ -72,17 +73,25 @@ export default function ProfilePage() {
 
     const shown = isEditing ? draft : user;
 
+    /** RGPD: one ZIP with the data (JSON, readable) and the decrypted documents. */
     const downloadExport = async () => {
+        setExporting(true);
         try {
-            const { data } = await exportMe();
-            const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+            const { blob, filename } = await exportArchive();
+            const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
-            link.download = "studafly-export.json";
+            link.download = filename;
             link.click();
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 0);
         } catch (err) {
-            toast.error(getApiErrorMessage(err, "Impossible d'exporter tes données"));
+            toast.error(
+                getApiErrorStatus(err) === 429
+                    ? "Tu as déjà exporté tes données plusieurs fois récemment. Réessaie dans une heure."
+                    : getApiErrorMessage(err, "Impossible d'exporter tes données"),
+            );
+        } finally {
+            setExporting(false);
         }
     };
 
@@ -202,14 +211,16 @@ export default function ProfilePage() {
                 <section className="mt-10 rounded-2xl border border-red-200 bg-white p-6">
                     <h2 className="font-heading text-lg font-bold text-red-700">Zone de danger</h2>
                     <p className="mt-1 text-sm text-gray-600">
-                        Tu peux télécharger toutes tes données (RGPD). La suppression du compte te déconnecte tout de suite ; tes données sont effacées définitivement 30 jours plus tard.
+                        Tu peux télécharger toutes tes données (RGPD) : une archive ZIP avec tes informations et tes documents déchiffrés. La suppression du compte te déconnecte tout de suite ; tes données sont effacées définitivement 30 jours plus tard.
                     </p>
                     <button
                         onClick={downloadExport}
-                        className="mt-4 mr-3 inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 font-semibold text-primary-dark hover:bg-gray-50"
+                        disabled={exporting}
+                        aria-busy={exporting}
+                        className="mt-4 mr-3 inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 font-semibold text-primary-dark hover:bg-gray-50 disabled:opacity-60"
                     >
                         <Download className="h-4 w-4" aria-hidden />
-                        Exporter mes données
+                        {exporting ? "Préparation de l'archive…" : "Exporter mes données (ZIP)"}
                     </button>
                     <button
                         onClick={confirmDelete}
