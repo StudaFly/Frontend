@@ -86,7 +86,7 @@ export function UploadDialog({ mobilityId, initialFile, context, maxBytes, onClo
                         {previewUrl ? (
                             <img src={previewUrl} alt="" className="h-16 w-16 rounded-lg object-cover" />
                         ) : (
-                            <span className="flex h-16 w-16 items-center justify-center rounded-lg bg-red-50 text-red-600">
+                            <span className="flex h-16 w-16 items-center justify-center rounded-lg bg-red-50 text-red-700">
                                 <FileText className="h-7 w-7" aria-hidden />
                             </span>
                         )}

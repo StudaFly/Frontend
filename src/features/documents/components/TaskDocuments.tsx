@@ -34,7 +34,7 @@ export function TaskDocuments({ mobilityId, task }: TaskDocumentsProps) {
                 >
                     <Paperclip className="h-4 w-4 shrink-0" aria-hidden />
                     <span className="flex-1 truncate">{document.displayName}</span>
-                    <ChevronRight className="h-4 w-4 text-gray-400" aria-hidden />
+                    <ChevronRight className="h-4 w-4 text-gray-500" aria-hidden />
                 </Link>
             ))}
             {task.documentCategory && (

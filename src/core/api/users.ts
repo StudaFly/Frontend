@@ -1,4 +1,5 @@
 import apiClient from './client';
+import type { ApiLocale } from '@/core/i18n/apiLocale';
 import type { AccountType, ApiResponse, OrgRole, OrganizationSummary, Premium } from './types';
 
 /** User as returned by the backend (UserRead). */
@@ -20,6 +21,8 @@ export interface ApiUser {
     avatarEmoji: string | null;
     phone: string | null;
     enableNotifications: boolean;
+    /** Content language (guide, tips, departure day, new tasks); null means French. */
+    locale: ApiLocale | null;
     createdAt: string;
 }
 
@@ -29,6 +32,7 @@ export interface UpdateMePayload {
     phone?: string;
     enableNotifications?: boolean;
     avatarEmoji?: string;
+    locale?: ApiLocale;
 }
 
 export const getMe = () => apiClient.get<ApiResponse<ApiUser>>('/users/me');

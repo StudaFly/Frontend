@@ -81,11 +81,11 @@ export default function LoginPage() {
                                     type="checkbox"
                                     checked={remember}
                                     onChange={(e) => setRemember(e.target.checked)}
-                                    className="h-4 w-4 rounded border-gray-300 text-secondary focus:ring-secondary"
+                                    className="h-4 w-4 rounded border-gray-500 text-primary-light focus:ring-primary-light"
                                 />
                                 <span className="text-sm text-gray-600">Se souvenir de moi</span>
                             </label>
-                            <a href="#" className="text-sm text-secondary transition-colors hover:text-secondary/80">
+                            <a href="#" className="text-sm text-primary-light underline underline-offset-2 transition-colors hover:text-primary-dark">
                                 Mot de passe oublié ?
                             </a>
                         </div>
@@ -104,7 +104,7 @@ export default function LoginPage() {
 
                     <p className="mt-8 text-center text-gray-600">
                         Pas encore de compte ?{" "}
-                        <Link to={redirect ? `/register?redirect=${encodeURIComponent(redirect)}` : "/register"} className="font-semibold text-secondary transition-colors hover:text-secondary/80">
+                        <Link to={redirect ? `/register?redirect=${encodeURIComponent(redirect)}` : "/register"} className="font-semibold text-primary-light underline underline-offset-2 transition-colors hover:text-primary-dark">
                             Créer un compte
                         </Link>
                     </p>

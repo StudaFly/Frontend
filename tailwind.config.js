@@ -16,9 +16,10 @@ export default {
           light: "#F9FAFB",
           DEFAULT: "#F9FAFB",
         },
-        success: "#22C55E",
-        danger: "#EF4444",
-        warning: "#F59E0B",
+        // Darker than Tailwind's 500 shades so text and white-on-fill reach 4.5:1 (WCAG AA).
+        success: "#15803D",
+        danger: "#B91C1C",
+        warning: "#B45309",
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],

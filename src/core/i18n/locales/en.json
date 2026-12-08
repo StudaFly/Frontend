@@ -5,6 +5,7 @@
         "checklist": "Checklist",
         "budget": "Budget",
         "guide": "Guide",
+        "jourj": "Departure day",
         "home": "Home",
         "destinations": "Destinations",
         "about": "About",
@@ -148,6 +149,18 @@
         "cover": {
             "alt": "Cover",
             "change_btn": "Change cover"
+        },
+        "content_language": {
+            "title": "Content language",
+            "description": "Language of the guide, tips, departure day and the tasks of your next mobilities. The interface does not change.",
+            "tasks_note": "Tasks already created keep their language.",
+            "saved": "Content language updated",
+            "error": "Could not change the content language",
+            "languages": {
+                "fr": "Français",
+                "en-GB": "English",
+                "es": "Español"
+            }
         }
     },
     "checklist": {
@@ -158,7 +171,9 @@
         },
         "task": {
             "mark_complete": "Mark as completed",
-            "mark_incomplete": "Mark as incomplete"
+            "mark_incomplete": "Mark as incomplete",
+            "sources_title": "Official sources",
+            "new_tab": "(opens in a new tab)"
         },
         "empty": {
             "title": "No tasks in this category",
@@ -240,6 +255,54 @@
         "filter_all": "All",
         "filter_unread": "Unread ({{count}})",
         "bell_label_unread": "Notifications ({{count}} unread)"
+    },
+    "ai_content": {
+        "daily_tip_title": "Tip of the day",
+        "cultural_tips_title": "Cultural tips",
+        "saving_tips_title": "Tips to save money",
+        "notice": "Written with the help of AI: check the official information.",
+        "badge": "AI",
+        "badge_label": "AI-generated content, check the official information",
+        "premium_hint": {
+            "guide": "More AI content about this destination with Premium.",
+            "budget": "AI saving tips available with Premium.",
+            "daily_tip": "An AI tip of the day is waiting for you with Premium."
+        },
+        "loading": "Loading tips…",
+        "error": "Unable to load the tips."
+    },
+    "budget_lifestyle": {
+        "label": "Lifestyle",
+        "economy": "Thrifty",
+        "standard": "Standard",
+        "comfort": "Comfort",
+        "estimate": "Estimate",
+        "updating": "Updating the budget…"
+    },
+    "jourj": {
+        "kicker": "Departure day mode",
+        "title": "Departure day",
+        "subtitle": "The steps of your last 48 hours before departure, to tick off as you go.",
+        "loading": "Loading your departure plan…",
+        "error": "Couldn't load your departure plan.",
+        "toggle_error": "Couldn't save this step. Try again.",
+        "no_mobility": "Set up your mobility to prepare your departure day.",
+        "progress": "{{done}} of {{total}} steps done",
+        "progress_label": "Departure day progress",
+        "past": "Overdue",
+        "preview_title": "Your departure day plan, to follow during your last 2 days",
+        "preview_days_one": "Departure in {{count}} day: you can already have a look.",
+        "preview_days_other": "Departure in {{count}} days: you can already have a look.",
+        "windows": {
+            "today": "Today",
+            "tomorrow": "Tomorrow",
+            "later": "In 48 hours or more"
+        },
+        "locked": {
+            "title": "Departure day mode is part of Premium",
+            "text": "An hour-by-hour plan for your last 48 hours before departure, tailored to your destination.",
+            "badge": "Available with Premium"
+        }
     },
     "documents": {
         "title": "Documents",

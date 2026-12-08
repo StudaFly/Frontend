@@ -294,6 +294,8 @@ describe('Checklist task with a document', () => {
         daysUntilDeadline: null,
         isCompleted: false,
         priority: 1 as const,
+        source: 'template' as const,
+        links: [],
         documentCategory: 'identity' as const,
     };
 

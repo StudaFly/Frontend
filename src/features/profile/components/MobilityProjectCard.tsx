@@ -19,7 +19,7 @@ export function MobilityProjectCard({ mobility, destination, isLoading }: Mobili
             <h2 className="mb-6 font-heading text-xl font-bold text-primary-dark">Ma mobilité</h2>
 
             {isLoading ? (
-                <p className="text-gray-400">Chargement…</p>
+                <p className="text-gray-500">Chargement…</p>
             ) : !mobility ? (
                 <div className="space-y-4">
                     <p className="text-gray-600">Aucune mobilité configurée pour le moment.</p>

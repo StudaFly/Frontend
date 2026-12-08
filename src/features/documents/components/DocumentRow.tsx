@@ -22,9 +22,9 @@ export function DocumentRow({ document, onOpen }: { document: UserDocument; onOp
             <button
                 type="button"
                 onClick={() => onOpen(document)}
-                className="flex w-full items-center gap-3 rounded-xl bg-white p-3 text-left shadow-sm ring-1 ring-slate-100 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                className="flex w-full items-center gap-3 rounded-xl bg-white p-3 text-left shadow-sm ring-1 ring-slate-100 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
             >
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${pdf ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'}`}>
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${pdf ? 'bg-red-50 text-red-700' : 'bg-blue-50 text-blue-600'}`}>
                     <TypeIcon className="h-5 w-5" aria-hidden />
                     <span className="sr-only">{pdf ? 'PDF' : 'Image'}</span>
                 </span>

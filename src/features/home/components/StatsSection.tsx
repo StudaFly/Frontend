@@ -19,7 +19,7 @@ export function StatsSection() {
                 <div className="grid grid-cols-2 gap-12 md:grid-cols-4 md:gap-16">
                     {STATS.map(({ key, labelKey }) => (
                         <div key={key} className="text-center">
-                            <div className="mb-2 text-4xl font-bold text-secondary md:text-5xl">
+                            <div className="mb-2 text-4xl font-bold text-primary-light md:text-5xl">
                                 {data ? data[key].toLocaleString("fr-FR") : "—"}
                             </div>
                             <p className="text-gray-600">{t(labelKey)}</p>

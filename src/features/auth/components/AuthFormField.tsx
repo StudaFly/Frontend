@@ -31,7 +31,7 @@ export function AuthFormField({
             </label>
             <div className="relative">
                 <Icon
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
                     size={20}
                 />
                 <input
@@ -41,7 +41,7 @@ export function AuthFormField({
                     onChange={onChange}
                     placeholder={placeholder}
                     required={required}
-                    className="w-full rounded-lg border border-gray-300 bg-white py-3 pl-11 pr-11 text-gray-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-secondary"
+                    className="w-full rounded-lg border border-gray-500 bg-white py-3 pl-11 pr-11 text-gray-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary-light"
                 />
                 {rightSlot && (
                     <div className="absolute right-3 top-1/2 -translate-y-1/2">{rightSlot}</div>
