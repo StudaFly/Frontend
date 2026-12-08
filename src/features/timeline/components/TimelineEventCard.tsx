@@ -19,6 +19,7 @@ import {
     Check,
     type LucideIcon,
 } from 'lucide-react';
+import { AiBadge } from '@/components/shared/AiBadge';
 import { EventCategoryBadge } from './EventCategoryBadge';
 import type { TimelineEvent } from '../types/event';
 
@@ -58,7 +59,7 @@ export function TimelineEventCard({ event, isLast, dotColor }: TimelineEventCard
             {/* Connector column */}
             <div className="flex flex-col items-center">
                 <div
-                    className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${event.isCompleted ? 'bg-green-500' : dotColor} text-white shadow-sm`}
+                    className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${event.isCompleted ? 'bg-green-700' : dotColor} text-white shadow-sm`}
                 >
                     {event.isCompleted ? <Check size={18} strokeWidth={3} /> : <Icon size={18} />}
                 </div>
@@ -71,6 +72,7 @@ export function TimelineEventCard({ event, isLast, dotColor }: TimelineEventCard
                     <div className="mb-2 flex flex-wrap items-center gap-2">
                         <h3 className="font-semibold text-primary-dark">{title}</h3>
                         <EventCategoryBadge category={event.category} />
+                        {event.isAi && <AiBadge />}
                         {event.isOptional && (
                             <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-500">
                                 {t('timeline.event.optional')}

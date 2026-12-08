@@ -1,8 +1,7 @@
-import { useTranslation } from 'react-i18next';
-import { toApiLocale, type ApiLocale } from '@/core/i18n/apiLocale';
+import { useSessionStore } from '@/core/auth/sessionStore';
+import { DEFAULT_API_LOCALE, type ApiLocale } from '@/core/i18n/apiLocale';
 
-/** Backend locale of the current UI language; re-renders when the language changes. */
+/** Content language chosen in the profile (`users.locale`), French when none is set. */
 export function useApiLocale(): ApiLocale {
-    const { i18n } = useTranslation();
-    return toApiLocale(i18n.language);
+    return useSessionStore((state) => state.user?.locale) ?? DEFAULT_API_LOCALE;
 }

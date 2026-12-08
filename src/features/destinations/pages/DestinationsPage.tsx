@@ -34,10 +34,10 @@ export default function DestinationsPage() {
                 </h2>
 
                 {isLoading && (
-                    <p className="text-center text-gray-400">Chargement des destinations…</p>
+                    <p className="text-center text-gray-500">Chargement des destinations…</p>
                 )}
                 {error && (
-                    <p className="text-center text-red-500">{error}</p>
+                    <p className="text-center text-red-700">{error}</p>
                 )}
                 {!isLoading && !error && destinations.length > 0 && (
                     <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">

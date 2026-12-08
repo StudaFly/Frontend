@@ -16,6 +16,7 @@ export function toSessionUser(apiUser: ApiUser, previous?: User | null): User {
         mfaEnabled: apiUser.mfaEnabled ?? false,
         email: apiUser.email,
         phone: apiUser.phone,
+        locale: apiUser.locale ?? null,
         firstName,
         lastName: rest.join(" "),
         avatar: keepImage ? previous.avatar : (apiUser.avatarEmoji ?? previous?.avatar ?? null),

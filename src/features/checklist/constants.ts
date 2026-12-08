@@ -25,7 +25,7 @@ export interface PriorityConfig {
 }
 
 export const PRIORITY_CONFIG: Record<TaskPriority, PriorityConfig> = {
-    1: { bg: 'bg-red-100',   text: 'text-red-600'   },
-    2: { bg: 'bg-amber-100', text: 'text-amber-600' },
+    1: { bg: 'bg-red-100',   text: 'text-red-700'   },
+    2: { bg: 'bg-amber-100', text: 'text-amber-800' },
     3: { bg: 'bg-gray-100',  text: 'text-gray-500'  },
 };

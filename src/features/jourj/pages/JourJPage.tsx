@@ -1,12 +1,13 @@
-import { CalendarClock, PlaneTakeoff } from "lucide-react";
+import { CalendarClock, Lock, PlaneTakeoff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getApiErrorMessage } from "@/core/api/errors";
 import { useActiveMobility } from "@/core/hooks/useActiveMobility";
+import { useAiAccess } from "@/core/hooks/useAiAccess";
 import { NoMobilityState } from "@/features/dashboard/components/NoMobilityState";
 import { AiContentNotice } from "@/features/guide/components/AiContentNotice";
 import { DepartureStepItem } from "../components/DepartureStepItem";
-import { useCheckedSteps } from "../hooks/useCheckedSteps";
 import { useDeparturePlan } from "../hooks/useDeparturePlan";
+import { useToggleDepartureStep } from "../hooks/useToggleDepartureStep";
 import { useNow } from "../hooks/useNow";
 import { PREVIEW_UNTIL_DAYS, daysUntilDeparture, groupSteps, hasDeparted, isPastStep } from "../utils/stepWindows";
 
@@ -14,13 +15,14 @@ export default function JourJPage() {
     const { t } = useTranslation();
     const { mobility, destination, isLoading, hasNoMobility } = useActiveMobility();
     const plan = useDeparturePlan(mobility?.id);
-    const { checked, toggle } = useCheckedSteps(mobility?.id);
+    const toggle = useToggleDepartureStep(mobility?.id);
     const now = useNow();
+    const premium = useAiAccess();
 
     if (hasNoMobility) return <NoMobilityState message={t("jourj.no_mobility")} />;
 
     const steps = plan.data?.steps ?? [];
-    const done = steps.filter((step) => checked.has(step.id)).length;
+    const done = steps.filter((step) => step.checked).length;
     const percent = steps.length ? Math.round((done / steps.length) * 100) : 0;
     const departureAt = plan.data?.departureAt;
     const daysLeft = departureAt ? daysUntilDeparture(departureAt, now) : 0;
@@ -36,10 +38,21 @@ export default function JourJPage() {
             </div>
 
             <div className="mx-auto max-w-3xl px-4 py-8">
-                {isLoading || plan.isLoading ? (
-                    <p className="text-center text-gray-400">{t("jourj.loading")}</p>
+                {!premium ? (
+                    <section aria-labelledby="jourj-locked" className="rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-100">
+                        <Lock className="mx-auto mb-3 h-6 w-6 text-secondary" aria-hidden />
+                        <h2 id="jourj-locked" className="font-heading text-xl font-bold text-primary-dark">
+                            {t("jourj.locked.title")}
+                        </h2>
+                        <p className="mx-auto mt-2 max-w-md text-gray-600">{t("jourj.locked.text")}</p>
+                        <p className="mt-4 inline-block rounded-full bg-amber-50 px-4 py-1.5 text-sm font-semibold text-amber-800 ring-1 ring-amber-200">
+                            {t("jourj.locked.badge")}
+                        </p>
+                    </section>
+                ) : isLoading || plan.isLoading ? (
+                    <p className="text-center text-gray-500">{t("jourj.loading")}</p>
                 ) : plan.isError || !plan.data ? (
-                    <p className="text-center text-red-500" role="alert">
+                    <p className="text-center text-red-700" role="alert">
                         {getApiErrorMessage(plan.error, t("jourj.error"))}
                     </p>
                 ) : (
@@ -68,6 +81,11 @@ export default function JourJPage() {
                                 <div className="h-full rounded-full bg-secondary" style={{ width: `${percent}%` }} />
                             </div>
                             <AiContentNotice source={plan.data.source} />
+                            {toggle.isError ? (
+                                <p className="text-sm text-red-700" role="alert">
+                                    {getApiErrorMessage(toggle.error, t("jourj.toggle_error"))}
+                                </p>
+                            ) : null}
                         </div>
 
                         {groupSteps(steps, now).map((group) => (
@@ -80,9 +98,9 @@ export default function JourJPage() {
                                         <DepartureStepItem
                                             key={step.id}
                                             step={step}
-                                            checked={checked.has(step.id)}
+                                            checked={step.checked}
                                             isPast={!departed && isPastStep(step.dueAt, now)}
-                                            onToggle={toggle}
+                                            onToggle={() => toggle.mutate({ stepId: step.id, checked: !step.checked })}
                                         />
                                     ))}
                                 </ul>

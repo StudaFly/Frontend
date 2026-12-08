@@ -46,7 +46,7 @@ export function MobileMenu({ closeMobileMenu, handleLogout }: MobileMenuProps) {
                             </Link>
                             <button
                                 onClick={handleLogout}
-                                className="block w-full rounded-md px-3 py-2 text-center font-sans text-base font-medium text-red-600 hover:bg-red-50"
+                                className="block w-full rounded-md px-3 py-2 text-center font-sans text-base font-medium text-red-700 hover:bg-red-50"
                             >
                                 Déconnexion
                             </button>

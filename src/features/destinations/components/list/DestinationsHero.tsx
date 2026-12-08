@@ -21,7 +21,7 @@ export function DestinationsHero({ searchTerm, onSearchChange }: DestinationsHer
                 {/* Search bar */}
                 <div className="relative mx-auto max-w-md">
                     <Search
-                        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
                         size={20}
                     />
                     <input

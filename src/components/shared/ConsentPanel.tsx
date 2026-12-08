@@ -9,7 +9,7 @@ export function ConsentPanel({ schoolName, shared, neverShared }: { schoolName: 
                 <ul className="mt-2 space-y-1">
                     {shared.map((key) => (
                         <li key={key} className="flex items-start gap-2 text-gray-700">
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-600" aria-hidden />
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-700" aria-hidden />
                             {SHARED_DATA_LABELS[key] ?? key}
                         </li>
                     ))}
@@ -20,7 +20,7 @@ export function ConsentPanel({ schoolName, shared, neverShared }: { schoolName: 
                 <ul className="mt-2 space-y-1">
                     {neverShared.map((key) => (
                         <li key={key} className="flex items-start gap-2 text-gray-700">
-                            <EyeOff className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden />
+                            <EyeOff className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden />
                             {SHARED_DATA_LABELS[key] ?? key}
                         </li>
                     ))}

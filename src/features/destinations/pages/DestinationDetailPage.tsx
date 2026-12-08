@@ -31,7 +31,7 @@ export default function DestinationDetailPage() {
     if (isLoading) {
         return (
             <div className="flex min-h-screen items-center justify-center bg-background-light">
-                <p className="text-gray-400">Chargement…</p>
+                <p className="text-gray-500">Chargement…</p>
             </div>
         );
     }
@@ -87,7 +87,7 @@ export default function DestinationDetailPage() {
                         <section className="rounded-2xl bg-white p-8 shadow-md">
                             <h2 className="mb-4 text-2xl font-bold text-primary-dark">Guide de destination</h2>
                             {guide.isFetching ? (
-                                <p className="text-gray-400">Chargement…</p>
+                                <p className="text-gray-500">Chargement…</p>
                             ) : guide.data ? (
                                 <GuideContent guide={guide.data} />
                             ) : (
@@ -101,7 +101,7 @@ export default function DestinationDetailPage() {
                         <section className="rounded-2xl bg-white p-6 shadow-md">
                             <h2 className="mb-4 text-xl font-bold text-primary-dark">Coût de la vie</h2>
                             {budget.isFetching ? (
-                                <p className="text-gray-400">Chargement…</p>
+                                <p className="text-gray-500">Chargement…</p>
                             ) : budget.data ? (
                                 <BudgetBreakdown budget={budget.data} />
                             ) : (

@@ -7,7 +7,7 @@ interface DepartureStepItemProps {
     step: DeparturePlanStep;
     checked: boolean;
     isPast: boolean;
-    onToggle: (stepId: string) => void;
+    onToggle: () => void;
 }
 
 export function DepartureStepItem({ step, checked, isPast, onToggle }: DepartureStepItemProps) {
@@ -23,7 +23,7 @@ export function DepartureStepItem({ step, checked, isPast, onToggle }: Departure
                 id={inputId}
                 type="checkbox"
                 checked={checked}
-                onChange={() => onToggle(step.id)}
+                onChange={onToggle}
                 className="mt-1 h-6 w-6 shrink-0 cursor-pointer accent-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             />
             <div className="min-w-0 flex-1">

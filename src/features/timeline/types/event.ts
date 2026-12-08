@@ -15,6 +15,7 @@ export interface TimelineEvent {
     icon: string; // key in ICON_MAP
     isOptional?: boolean;
     isCompleted?: boolean;
+    isAi?: boolean;
 }
 
 export interface TimelinePeriod {

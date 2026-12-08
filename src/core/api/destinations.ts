@@ -58,10 +58,14 @@ export interface GuideStep {
     timing: string;
 }
 
+/** Origin of one part of the guide. */
+export type GuidePartSource = 'curated' | 'ai';
+
 export interface GuideSection {
     key: string;
     title: string;
     content: string;
+    source: GuidePartSource;
 }
 
 /** Where the guide text comes from: the curated seed, the stored AI guide, or both. */
@@ -78,6 +82,9 @@ export interface DestinationGuide {
     sections: GuideSection[];
     tips: string[];
     keySteps: GuideStep[];
+    keyStepsSource: GuidePartSource | null;
+    /** AI parts exist but are kept for Premium accounts. */
+    aiLocked: boolean;
     emergencyContacts: Record<string, string>;
     usefulApps: string[];
 }
@@ -96,6 +103,8 @@ export interface DestinationTips {
     locale: ApiLocale;
     saving: string[];
     cultural: string[];
+    /** AI tips exist but are kept for Premium accounts. */
+    aiLocked: boolean;
 }
 
 export const getDestinationGuide = (id: string, locale: ApiLocale) =>

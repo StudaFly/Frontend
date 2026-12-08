@@ -14,6 +14,7 @@ import { ProfileAvatar } from "../components/ProfileAvatar";
 import { PersonalInfoCard } from "../components/PersonalInfoCard";
 import { MobilityProjectCard } from "../components/MobilityProjectCard";
 import { MyOrganizationCard } from "../components/MyOrganizationCard";
+import { ContentLanguageCard } from "../components/ContentLanguageCard";
 
 export default function ProfilePage() {
     const navigate = useNavigate();
@@ -113,13 +114,13 @@ export default function ProfilePage() {
                                             aria-label="Prénom"
                                             value={draft.firstName}
                                             onChange={(e) => update("firstName", e.target.value)}
-                                            className="w-36 rounded-md border border-gray-300 px-3 py-1.5 font-heading text-xl font-bold focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary"
+                                            className="w-36 rounded-md border border-gray-500 px-3 py-1.5 font-heading text-xl font-bold focus:border-primary-light focus:outline-none focus:ring-1 focus:ring-primary-light"
                                         />
                                         <input
                                             aria-label="Nom"
                                             value={draft.lastName}
                                             onChange={(e) => update("lastName", e.target.value)}
-                                            className="w-36 rounded-md border border-gray-300 px-3 py-1.5 font-heading text-xl font-bold focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary"
+                                            className="w-36 rounded-md border border-gray-500 px-3 py-1.5 font-heading text-xl font-bold focus:border-primary-light focus:outline-none focus:ring-1 focus:ring-primary-light"
                                         />
                                     </div>
                                 ) : (
@@ -199,6 +200,10 @@ export default function ProfilePage() {
                     <MyOrganizationCard />
                 </div>
 
+                <div className="mt-6">
+                    <ContentLanguageCard />
+                </div>
+
                 <section className="mt-10 rounded-2xl border border-red-200 bg-white p-6">
                     <h2 className="font-heading text-lg font-bold text-red-700">Zone de danger</h2>
                     <p className="mt-1 text-sm text-gray-600">
@@ -206,7 +211,7 @@ export default function ProfilePage() {
                     </p>
                     <button
                         onClick={downloadExport}
-                        className="mt-4 mr-3 inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 font-semibold text-primary-dark hover:bg-gray-50"
+                        className="mt-4 mr-3 inline-flex items-center gap-2 rounded-lg border border-gray-500 px-4 py-2 font-semibold text-primary-dark hover:bg-gray-50"
                     >
                         <Download className="h-4 w-4" aria-hidden />
                         Exporter mes données

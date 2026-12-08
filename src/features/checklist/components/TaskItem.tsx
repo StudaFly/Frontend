@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { AiBadge } from '@/components/shared/AiBadge';
 import { CATEGORY_ICON_MAP } from '../constants';
 import { TaskCheckbox } from './TaskCheckbox';
 import { TaskPriorityBadge } from './TaskPriorityBadge';
@@ -19,7 +20,8 @@ export function TaskItem({ task, onToggle }: TaskItemProps) {
 
     const title = task.title;
     const description = task.description ?? '';
-    const hasDescription = description.length > 0;
+    const links = task.links;
+    const hasDescription = description.length > 0 || links.length > 0;
 
     const borderClass = task.isCompleted
         ? 'border-l-4 border-l-secondary'
@@ -51,11 +53,13 @@ export function TaskItem({ task, onToggle }: TaskItemProps) {
 
                 <span
                     className={`flex-1 font-medium transition-colors ${
-                        task.isCompleted ? 'text-gray-400 line-through' : 'text-gray-800'
+                        task.isCompleted ? 'text-gray-500 line-through' : 'text-gray-800'
                     }`}
                 >
                     {title}
                 </span>
+
+                {task.source === 'ai' && <AiBadge />}
 
                 {task.deadline && !task.isCompleted && (
                     <TaskDeadlineBadge deadline={task.deadline} />
@@ -66,13 +70,13 @@ export function TaskItem({ task, onToggle }: TaskItemProps) {
                 {hasDescription && (
                     <ChevronDown
                         size={16}
-                        className={`flex-shrink-0 text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                        className={`flex-shrink-0 text-gray-500 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                     />
                 )}
             </div>
 
             {/* Expandable description */}
-            {hasDescription && isOpen && <TaskDescription description={description} />}
+            {hasDescription && isOpen && <TaskDescription description={description} links={links} />}
         </div>
     );
 }

@@ -1,5 +1,6 @@
 import { BookOpen, HeartPulse, Home, Info, Palette, Phone, TrainFront, type LucideIcon } from "lucide-react";
 import type { DestinationGuide } from "@/core/api/destinations";
+import { AiBadge } from "@/components/shared/AiBadge";
 import { AiContentNotice } from "./AiContentNotice";
 
 const SECTION_ICONS: Record<string, LucideIcon> = {
@@ -24,7 +25,10 @@ export function GuideContent({ guide }: { guide: DestinationGuide }) {
                             <Icon className="h-5 w-5 text-primary-light" aria-hidden />
                         </span>
                         <div>
-                            <h3 className="font-bold text-primary-dark">{section.title}</h3>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="font-bold text-primary-dark">{section.title}</h3>
+                                {section.source === "ai" && <AiBadge />}
+                            </div>
                             <p className="mt-1 text-gray-600">{section.content}</p>
                         </div>
                     </section>
@@ -33,7 +37,10 @@ export function GuideContent({ guide }: { guide: DestinationGuide }) {
 
             {guide.keySteps.length > 0 && (
                 <section className="rounded-xl bg-white p-5 ring-1 ring-slate-100">
-                    <h3 className="font-bold text-primary-dark">🗓️ Étapes clés</h3>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-bold text-primary-dark">🗓️ Étapes clés</h3>
+                        {guide.keyStepsSource === "ai" && <AiBadge />}
+                    </div>
                     <ol className="mt-3 space-y-3">
                         {guide.keySteps.map((step) => (
                             <li key={step.title} className="flex gap-3">

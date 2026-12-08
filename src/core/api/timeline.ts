@@ -1,5 +1,7 @@
 import apiClient from './client';
+import type { ApiLocale } from '@/core/i18n/apiLocale';
 import type { ApiResponse } from './types';
+import type { TaskSource } from '@/features/checklist/types/task';
 
 export interface TimelineTask {
     id: string;
@@ -12,8 +14,9 @@ export interface TimelineTask {
     daysUntilDeadline: number | null;
     isCompleted: boolean;
     priority: 1 | 2 | 3;
+    source: TaskSource | null;
 }
 
 
-export const getTimeline = (mobilityId: string) =>
-    apiClient.get<ApiResponse<TimelineTask[]>>(`/mobilities/${mobilityId}/timeline`);
+export const getTimeline = (mobilityId: string, locale: ApiLocale) =>
+    apiClient.get<ApiResponse<TimelineTask[]>>(`/mobilities/${mobilityId}/timeline`, { params: { locale } });

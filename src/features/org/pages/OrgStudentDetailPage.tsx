@@ -132,7 +132,7 @@ export default function OrgStudentDetailPage() {
                             aria-label="Nouvelle note"
                             rows={3}
                             maxLength={5000}
-                            className="w-full rounded-lg border border-gray-300 p-2 text-sm focus:border-primary-light focus:outline-none"
+                            className="w-full rounded-lg border border-gray-500 p-2 text-sm focus:border-primary-light focus:outline-none"
                         />
                         <Button type="submit" disabled={addNote.isPending || !note.trim()}>Ajouter la note</Button>
                     </form>

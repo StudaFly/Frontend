@@ -1,6 +1,7 @@
 import { useShallow } from "zustand/react/shallow";
 import type { AuthPayload } from "@/core/api/auth";
 import type { AccountType, OrgRole, OrganizationSummary, Premium } from "@/core/api/types";
+import type { ApiLocale } from "@/core/i18n/apiLocale";
 import { useSessionStore } from "@/core/auth/sessionStore";
 
 export interface User {
@@ -17,6 +18,7 @@ export interface User {
     phone?: string | null;
     avatar: string | null;
     avatarType: "image" | "emoji";
+    locale?: ApiLocale | null;
     // Local-only profile fields (not stored by the backend yet).
     age?: string;
     city?: string;

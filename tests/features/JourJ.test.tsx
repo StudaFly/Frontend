@@ -3,11 +3,11 @@ import { MemoryRouter } from "react-router-dom";
 import { AxiosError, AxiosHeaders } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/core/i18n";
+import { useSessionStore } from "@/core/auth/sessionStore";
 import fr from "@/core/i18n/locales/fr.json";
 import en from "@/core/i18n/locales/en.json";
 import type { DeparturePlan, DeparturePlanStep } from "@/core/api/mobilities";
 import JourJPage from "@/features/jourj/pages/JourJPage";
-import { checkedStepsStorageKey, useCheckedSteps } from "@/features/jourj/hooks/useCheckedSteps";
 import { departurePlanQueryKey, useDeparturePlan } from "@/features/jourj/hooks/useDeparturePlan";
 import { daysUntilDeparture, groupSteps, hasDeparted, isPastStep, stepWindow } from "@/features/jourj/utils/stepWindows";
 import { createQueryWrapper } from "../utils/providers";
@@ -17,9 +17,10 @@ vi.mock("@/core/hooks/useActiveMobility", () => ({ useActiveMobility: () => acti
 vi.mock("@/core/api/mobilities", async (importOriginal) => ({
     ...(await importOriginal<typeof import("@/core/api/mobilities")>()),
     getDeparturePlan: vi.fn(),
+    setDepartureStepChecked: vi.fn(),
 }));
 
-import { getDeparturePlan } from "@/core/api/mobilities";
+import { getDeparturePlan, setDepartureStepChecked } from "@/core/api/mobilities";
 
 const NOW = new Date(2027, 2, 8, 15, 0);
 const DEPARTURE_AT = "2027-03-10T12:00:00Z";
@@ -31,7 +32,10 @@ const step = (id: string, hours: number, dueAt: string, title = `Step ${id}`): D
     category: "practical",
     hoursBeforeDeparture: hours,
     dueAt,
+    checked: false,
 });
+
+const ticked = (...ids: string[]) => STEPS.map((s) => ({ ...s, checked: ids.includes(s.id) }));
 
 const STEPS = [
     step("0-aa", 48, "2027-03-08T12:00:00Z", "Rassemble tes documents"),
@@ -43,6 +47,22 @@ const STEPS = [
 const planWith = (source: DeparturePlan["source"], steps = STEPS) => ({
     data: { data: { locale: "fr", source, departureDate: "2027-03-10", departureAt: DEPARTURE_AT, steps } },
 });
+
+const PREMIUM = { active: true, source: "organization", until: null };
+const setPremium = (active: boolean, locale = "fr") =>
+    act(() =>
+        useSessionStore.setState({
+            user: {
+                firstName: "Lucas",
+                lastName: "Martin",
+                email: "l@example.com",
+                avatar: null,
+                avatarType: "emoji",
+                locale,
+                premium: active ? PREMIUM : { active: false, source: null, until: null },
+            } as never,
+        }),
+    );
 
 const serverError = () =>
     new AxiosError("boom", "ERR_BAD_RESPONSE", undefined, undefined, {
@@ -66,7 +86,7 @@ function renderPage() {
 
 beforeEach(() => {
     vi.clearAllMocks();
-    localStorage.clear();
+    vi.mocked(setDepartureStepChecked).mockResolvedValue({ status: 204 } as never);
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(NOW);
     active.value = {
@@ -75,17 +95,20 @@ beforeEach(() => {
         isLoading: false,
         hasNoMobility: false,
     };
+    setPremium(true);
 });
 
 afterEach(async () => {
     vi.useRealTimers();
     await act(() => i18n.changeLanguage("fr"));
+    act(() => useSessionStore.setState({ user: null }));
 });
 
 describe("jourj translations", () => {
     it("has the same keys in French and English", () => {
         expect(Object.keys(en.jourj).sort()).toEqual(Object.keys(fr.jourj).sort());
         expect(Object.keys(en.jourj.windows).sort()).toEqual(Object.keys(fr.jourj.windows).sort());
+        expect(Object.keys(en.jourj.locked).sort()).toEqual(Object.keys(fr.jourj.locked).sort());
         expect(en.navbar.jourj).toBeTruthy();
         expect(fr.navbar.jourj).toBe("Jour J");
     });
@@ -139,51 +162,13 @@ describe("useDeparturePlan", () => {
         expect(result.current.fetchStatus).toBe("idle");
         expect(getDeparturePlan).not.toHaveBeenCalled();
     });
-});
 
-describe("useCheckedSteps", () => {
-    it("stores the ticked steps per mobility", () => {
-        const { result } = renderHook(() => useCheckedSteps("m1"));
+    it("never asks for the plan without Premium", () => {
+        setPremium(false);
+        const { result } = renderHook(() => useDeparturePlan("m1"), { wrapper: createQueryWrapper() });
 
-        act(() => result.current.toggle("1-bb"));
-        act(() => result.current.toggle("2-cc"));
-        act(() => result.current.toggle("1-bb"));
-
-        expect([...result.current.checked]).toEqual(["2-cc"]);
-        expect(JSON.parse(localStorage.getItem(checkedStepsStorageKey("m1"))!)).toEqual(["2-cc"]);
-        expect(checkedStepsStorageKey("m1")).toBe("studafly.jourj.m1");
-    });
-
-    it("ignores unreadable stored data", () => {
-        localStorage.setItem(checkedStepsStorageKey("m1"), "{not json");
-
-        const { result } = renderHook(() => useCheckedSteps("m1"));
-
-        expect(result.current.checked.size).toBe(0);
-    });
-
-    it("keeps working when the storage is unavailable", () => {
-        const setItem = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
-            throw new Error("quota");
-        });
-        const { result } = renderHook(() => useCheckedSteps("m1"));
-
-        act(() => result.current.toggle("0-aa"));
-
-        expect(setItem).toHaveBeenCalled();
-        expect(result.current.checked.has("0-aa")).toBe(true);
-        setItem.mockRestore();
-    });
-
-    it("switches to the ticks of another mobility", () => {
-        localStorage.setItem(checkedStepsStorageKey("m2"), JSON.stringify(["3-dd"]));
-        const { result, rerender } = renderHook(({ id }: { id: string }) => useCheckedSteps(id), {
-            initialProps: { id: "m1" },
-        });
-
-        rerender({ id: "m2" });
-
-        expect([...result.current.checked]).toEqual(["3-dd"]);
+        expect(result.current.fetchStatus).toBe("idle");
+        expect(getDeparturePlan).not.toHaveBeenCalled();
     });
 });
 
@@ -242,26 +227,62 @@ describe("JourJPage", () => {
         expect(document.querySelectorAll("[data-past]")).toHaveLength(0);
     });
 
-    it("counts and remembers the ticked steps", async () => {
+    it("saves a tick on the server and counts it at once", async () => {
         vi.mocked(getDeparturePlan).mockResolvedValue(planWith("template") as never);
-        const { unmount } = renderPage();
-
-        fireEvent.click(await screen.findByRole("checkbox", { name: /Termine tes bagages/ }));
-
-        expect(screen.getByText("1 sur 4 étapes faites")).toBeInTheDocument();
-        expect(screen.getByRole("progressbar", { name: "Avancement du Jour J" })).toHaveAttribute("aria-valuenow", "25");
-        unmount();
-
         renderPage();
+        const box = await screen.findByRole("checkbox", { name: /Termine tes bagages/ });
+        vi.mocked(getDeparturePlan).mockResolvedValue(planWith("template", ticked("2-cc")) as never);
+
+        fireEvent.click(box);
+
+        expect(await screen.findByText("1 sur 4 étapes faites")).toBeInTheDocument();
+        expect(screen.getByRole("checkbox", { name: /Termine tes bagages/ })).toBeChecked();
+        expect(screen.getByRole("progressbar", { name: "Avancement du Jour J" })).toHaveAttribute("aria-valuenow", "25");
+        await waitFor(() => expect(setDepartureStepChecked).toHaveBeenCalledWith("m1", "2-cc", true));
+    });
+
+    it("shows the steps ticked on another device", async () => {
+        vi.mocked(getDeparturePlan).mockResolvedValue(planWith("template", ticked("2-cc")) as never);
+        renderPage();
+
         expect(await screen.findByRole("checkbox", { name: /Termine tes bagages/ })).toBeChecked();
         expect(screen.getByRole("checkbox", { name: /Rejoins ton logement/ })).not.toBeChecked();
         expect(screen.getByText("1 sur 4 étapes faites")).toBeInTheDocument();
     });
 
-    it("ignores stored ids that are not in the plan", async () => {
-        localStorage.setItem(checkedStepsStorageKey("m1"), JSON.stringify(["old-step", "3-dd"]));
+    it("unticks a step on the server", async () => {
+        vi.mocked(getDeparturePlan).mockResolvedValue(planWith("template", ticked("2-cc")) as never);
+        renderPage();
+        const box = await screen.findByRole("checkbox", { name: /Termine tes bagages/ });
+        vi.mocked(getDeparturePlan).mockResolvedValue(planWith("template") as never);
+
+        fireEvent.click(box);
+
+        await waitFor(() => expect(setDepartureStepChecked).toHaveBeenCalledWith("m1", "2-cc", false));
+        expect(screen.getByText("0 sur 4 étapes faites")).toBeInTheDocument();
+    });
+
+    it("rolls a tick back when the server refuses it", async () => {
+        vi.mocked(getDeparturePlan).mockResolvedValue(planWith("template") as never);
+        vi.mocked(setDepartureStepChecked).mockRejectedValue(serverError());
+        renderPage();
+
+        fireEvent.click(await screen.findByRole("checkbox", { name: /Termine tes bagages/ }));
+
+        expect(await screen.findByRole("alert")).toHaveTextContent("Erreur serveur");
+        expect(screen.getByRole("checkbox", { name: /Termine tes bagages/ })).not.toBeChecked();
+        expect(screen.getByText("0 sur 4 étapes faites")).toBeInTheDocument();
+    });
+
+    it("picks up the ticks of another device when the tab comes back", async () => {
         vi.mocked(getDeparturePlan).mockResolvedValue(planWith("template") as never);
         renderPage();
+        await screen.findByText("0 sur 4 étapes faites");
+
+        vi.mocked(getDeparturePlan).mockResolvedValue(planWith("template", ticked("0-aa")) as never);
+        act(() => {
+            window.dispatchEvent(new Event("visibilitychange"));
+        });
 
         expect(await screen.findByText("1 sur 4 étapes faites")).toBeInTheDocument();
     });
@@ -277,6 +298,18 @@ describe("JourJPage", () => {
         renderPage();
         await screen.findByText("0 sur 4 étapes faites");
         expect(screen.queryByRole("note")).not.toBeInTheDocument();
+    });
+
+    it("presents the Premium mode to a free account without any step", () => {
+        setPremium(false);
+        renderPage();
+
+        const locked = screen.getByRole("region", { name: "Le Mode Jour J fait partie de Premium" });
+        expect(locked).toHaveTextContent("Un plan heure par heure pour tes 48 dernières heures avant le départ");
+        expect(locked).toHaveTextContent("Disponible avec Premium");
+        expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+        expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+        expect(getDeparturePlan).not.toHaveBeenCalled();
     });
 
     it("invites to set up a mobility when there is none", () => {
@@ -295,8 +328,9 @@ describe("JourJPage", () => {
         expect(await screen.findByRole("alert")).toHaveTextContent("Erreur serveur");
     });
 
-    it("follows the interface language", async () => {
+    it("follows the interface language for labels and the profile language for content", async () => {
         await act(() => i18n.changeLanguage("en"));
+        setPremium(true, "en-GB");
         vi.mocked(getDeparturePlan).mockResolvedValue(planWith("template") as never);
         renderPage();
 

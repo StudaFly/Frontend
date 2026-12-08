@@ -5,6 +5,7 @@ import type { ReactElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import DashboardPage from "@/features/dashboard/pages/DashboardPage";
 import BudgetPage from "@/features/budget/pages/BudgetPage";
+import { useSessionStore } from "@/core/auth/sessionStore";
 import GuidePage from "@/features/guide/pages/GuidePage";
 
 const active = vi.hoisted(() => ({ value: {} as Record<string, unknown> }));
@@ -38,6 +39,8 @@ function renderPage(ui: ReactElement) {
         </QueryClientProvider>,
     );
 }
+
+const AI_BADGE = "Contenu généré par IA, vérifie les informations officielles";
 
 describe("student pages", () => {
     beforeEach(() => {
@@ -84,15 +87,39 @@ describe("student pages", () => {
         expect(screen.queryByText("Passeport")).not.toBeInTheDocument();
         expect(await screen.findByText("Scanne ton passeport.")).toBeInTheDocument();
         expect(getDailyTip).toHaveBeenCalledWith("m1", "fr");
+        expect(getProgress).toHaveBeenCalledWith("m1", "fr");
         const shortcuts = screen.getByRole("navigation", { name: "Accès rapides" });
-        expect(within(shortcuts).getByRole("link", { name: "Jour J" })).toHaveAttribute("href", "/jourj");
+        expect(within(shortcuts).getByRole("link", { name: /^Jour J ?\(Premium\)$/ })).toHaveAttribute("href", "/jourj");
         expect(within(shortcuts).getAllByRole("link").map((link) => link.textContent?.trim())).toEqual([
             "Timeline",
             "Checklist",
             "Budget",
             "Guide",
-            "Jour J",
+            "Jour J(Premium)",
         ]);
+    });
+
+    it("dashboard drops the Premium star of the Jour J shortcut for a Premium account", async () => {
+        useSessionStore.setState({ user: { premium: { active: true, source: "organization", until: null } } as never });
+        vi.mocked(getProgress).mockResolvedValue({
+            data: {
+                data: {
+                    mobilityId: "m1",
+                    totalTasks: 0,
+                    completedTasks: 0,
+                    percent: 0,
+                    daysUntilDeparture: 47,
+                    overdueTasks: 0,
+                    byCategory: [],
+                    nextTasks: [],
+                },
+            },
+        } as never);
+        renderPage(<DashboardPage />);
+
+        const shortcuts = await screen.findByRole("navigation", { name: "Accès rapides" });
+        expect(within(shortcuts).getByRole("link", { name: "Jour J" })).toHaveAttribute("href", "/jourj");
+        useSessionStore.setState({ user: null });
     });
 
     it("dashboard hides the daily tip when there is none", async () => {
@@ -150,9 +177,10 @@ describe("student pages", () => {
                     country: "Espagne",
                     locale: "fr",
                     source: "curated",
-                    sections: [{ key: "transport", title: "Transports", content: "T-Casual" }],
+                    sections: [{ key: "transport", title: "Transports", content: "T-Casual", source: "curated" }],
                     tips: ["Menu del día"],
                     keySteps: [{ title: "Visa", description: "Préparer le dossier", timing: "-4 mois" }],
+                    keyStepsSource: "curated",
                     emergencyContacts: { urgences: "112" },
                     usefulApps: [],
                 },
@@ -167,6 +195,60 @@ describe("student pages", () => {
         expect(getDestinationGuide).toHaveBeenCalledWith("d1", "fr");
         expect(await screen.findByRole("region", { name: "Conseils culturels" })).toHaveTextContent("On dîne tard en Espagne");
         expect(screen.queryByRole("note")).not.toBeInTheDocument();
+        expect(screen.getAllByTitle(AI_BADGE)).toHaveLength(1);
+        expect(within(screen.getByRole("region", { name: "Conseils culturels" })).getByTitle(AI_BADGE)).toBeInTheDocument();
+    });
+
+    it("guide page hints at Premium once when AI parts are locked", async () => {
+        vi.mocked(getDestinationGuide).mockResolvedValue({
+            data: {
+                data: {
+                    destinationId: "d1",
+                    city: "Barcelone",
+                    country: "Espagne",
+                    locale: "fr",
+                    source: "curated",
+                    sections: [{ key: "transport", title: "Transports", content: "T-Casual", source: "curated" }],
+                    tips: [],
+                    keySteps: [],
+                    keyStepsSource: null,
+                    emergencyContacts: {},
+                    usefulApps: [],
+                    aiLocked: true,
+                },
+            },
+        } as never);
+        vi.mocked(getDestinationTips).mockResolvedValue({
+            data: { data: { locale: "fr", saving: [], cultural: [], aiLocked: true } },
+        } as never);
+        renderPage(<GuidePage />);
+
+        expect(await screen.findAllByText("Plus de contenu IA sur cette destination avec Premium.")).toHaveLength(1);
+        expect(screen.queryByTitle(AI_BADGE)).not.toBeInTheDocument();
+    });
+
+    it("budget page replaces the saving tips by a Premium hint when they are locked", async () => {
+        vi.mocked(getDestinationBudget).mockResolvedValue({
+            data: {
+                data: {
+                    destinationId: "d1",
+                    city: "Barcelone",
+                    country: "Espagne",
+                    monthlyTotalMin: 900,
+                    monthlyTotalMax: 1300,
+                    currency: "EUR",
+                    breakdown: [{ key: "housing", label: "Logement", amountMin: 500, amountMax: 850, currency: "EUR" }],
+                    tips: [],
+                },
+            },
+        } as never);
+        vi.mocked(getDestinationTips).mockResolvedValue({
+            data: { data: { locale: "fr", saving: [], cultural: [], aiLocked: true } },
+        } as never);
+        renderPage(<BudgetPage />);
+
+        expect(await screen.findByText("Conseils IA pour économiser disponibles avec Premium.")).toBeInTheDocument();
+        expect(screen.queryByRole("region", { name: "Conseils pour économiser" })).not.toBeInTheDocument();
     });
 
     it("guide page flags AI content", async () => {
@@ -178,9 +260,13 @@ describe("student pages", () => {
                     country: "Espagne",
                     locale: "fr",
                     source: "mixed",
-                    sections: [{ key: "health", title: "Santé", content: "Demande ta carte européenne." }],
+                    sections: [
+                        { key: "transport", title: "Transports", content: "T-Casual", source: "curated" },
+                        { key: "health", title: "Santé", content: "Demande ta carte européenne.", source: "ai" },
+                    ],
                     tips: [],
-                    keySteps: [],
+                    keySteps: [{ title: "Logement", description: "Réserver une chambre", timing: "-2 mois" }],
+                    keyStepsSource: "ai",
                     emergencyContacts: {},
                     usefulApps: [],
                 },
@@ -190,6 +276,9 @@ describe("student pages", () => {
         renderPage(<GuidePage />);
 
         expect(await screen.findByRole("note")).toHaveTextContent("vérifie les informations officielles");
+        expect(screen.getAllByTitle(AI_BADGE)).toHaveLength(2);
+        expect(screen.getByRole("heading", { name: "Santé" }).parentElement).toContainElement(screen.getAllByTitle(AI_BADGE)[0]);
+        expect(screen.getByRole("heading", { name: "Transports" }).parentElement?.querySelector("[title]")).toBeNull();
         await vi.waitFor(() => expect(getDestinationTips).toHaveBeenCalled());
         expect(screen.queryByRole("region", { name: "Conseils culturels" })).not.toBeInTheDocument();
     });

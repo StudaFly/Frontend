@@ -9,6 +9,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'admin',
         priority: 1,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '2',
@@ -17,6 +19,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'admin',
         priority: 1,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '3',
@@ -25,6 +29,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'admin',
         priority: 1,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '4',
@@ -33,6 +39,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'finance',
         priority: 2,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '5',
@@ -41,6 +49,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'finance',
         priority: 2,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '6',
@@ -49,6 +59,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'health',
         priority: 1,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '7',
@@ -57,6 +69,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'health',
         priority: 2,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '8',
@@ -65,6 +79,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'housing',
         priority: 1,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '9',
@@ -73,6 +89,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'housing',
         priority: 3,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '10',
@@ -81,6 +99,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'practical',
         priority: 2,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
     {
         id: '11',
@@ -89,6 +109,8 @@ const RAW: Omit<Task, 'mobilityId' | 'deadline' | 'daysUntilDeadline'>[] = [
         category: 'practical',
         priority: 3,
         isCompleted: false,
+        source: 'template',
+        links: [],
     },
 ];
 

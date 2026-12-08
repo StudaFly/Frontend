@@ -1,5 +1,13 @@
 export type TaskCategory = 'admin' | 'finance' | 'housing' | 'health' | 'practical';
 export type TaskPriority = 1 | 2 | 3; // 1=haute, 2=moyenne, 3=basse
+/** Origin of a task; null for tasks created before the backend recorded it. */
+export type TaskSource = 'template' | 'ai' | 'custom';
+
+/** Official page cited by an AI task, label in the task language. */
+export interface TaskLink {
+    label: string;
+    url: string;
+}
 
 /** Task as returned by the backend (TaskRead). */
 export interface Task {
@@ -13,6 +21,9 @@ export interface Task {
     daysUntilDeadline: number | null;
     isCompleted: boolean;
     priority: TaskPriority;
+    source: TaskSource | null;
+    /** Official sources of an AI task, empty for the others. */
+    links: TaskLink[];
 }
 
 /** A checklist tab: "all" or one of the categories served by GET /reference. */

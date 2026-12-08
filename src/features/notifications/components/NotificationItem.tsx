@@ -49,7 +49,7 @@ export function NotificationItem({ notification, onOpen, onDelete, compact = fal
                 {notification.body && (
                     <p className={`mt-0.5 text-sm text-gray-600 ${compact ? 'line-clamp-2' : ''}`}>{notification.body}</p>
                 )}
-                <p className="mt-1 text-xs text-gray-400">{formatRelativeTime(notification.createdAt, i18n.language)}</p>
+                <p className="mt-1 text-xs text-gray-500">{formatRelativeTime(notification.createdAt, i18n.language)}</p>
             </button>
 
             {!notification.isRead && (
@@ -62,7 +62,7 @@ export function NotificationItem({ notification, onOpen, onDelete, compact = fal
                 <button
                     type="button"
                     onClick={() => onDelete(notification.id)}
-                    className="shrink-0 rounded p-1 text-gray-300 hover:bg-red-50 hover:text-danger"
+                    className="shrink-0 rounded p-1 text-gray-500 hover:bg-red-50 hover:text-danger"
                     aria-label={t('notifications.delete', { defaultValue: 'Supprimer' })}
                 >
                     <Trash2 className="h-4 w-4" />

@@ -12,9 +12,9 @@ export function ModalFormField({ label, optionalLabel, required, children }: Mod
         <div>
             <label className="mb-1.5 block text-sm font-semibold text-gray-700">
                 {label}
-                {required && <span className="ml-0.5 text-red-500"> *</span>}
+                {required && <span className="ml-0.5 text-red-700"> *</span>}
                 {optionalLabel && (
-                    <span className="ml-1 font-normal text-gray-400">{optionalLabel}</span>
+                    <span className="ml-1 font-normal text-gray-500">{optionalLabel}</span>
                 )}
             </label>
             {children}

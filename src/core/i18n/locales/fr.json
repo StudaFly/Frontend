@@ -148,6 +148,18 @@
         "cover": {
             "alt": "Cover",
             "change_btn": "Changer la couverture"
+        },
+        "content_language": {
+            "title": "Langue du contenu",
+            "description": "Langue du guide, des conseils, du Jour J et des tâches de tes prochaines mobilités. L'interface reste en français.",
+            "tasks_note": "Les tâches déjà créées gardent leur langue.",
+            "saved": "Langue du contenu mise à jour",
+            "error": "Impossible de changer la langue du contenu",
+            "languages": {
+                "fr": "Français",
+                "en-GB": "English",
+                "es": "Español"
+            }
         }
     },
     "checklist": {
@@ -158,7 +170,9 @@
         },
         "task": {
             "mark_complete": "Marquer comme complété",
-            "mark_incomplete": "Marquer comme non complété"
+            "mark_incomplete": "Marquer comme non complété",
+            "sources_title": "Sources officielles",
+            "new_tab": "(s'ouvre dans un nouvel onglet)"
         },
         "empty": {
             "title": "Aucune tâche dans cette catégorie",
@@ -230,6 +244,13 @@
         "cultural_tips_title": "Conseils culturels",
         "saving_tips_title": "Conseils pour économiser",
         "notice": "Contenu rédigé avec l'aide de l'IA, vérifie les informations officielles.",
+        "badge": "IA",
+        "badge_label": "Contenu généré par IA, vérifie les informations officielles",
+        "premium_hint": {
+            "guide": "Plus de contenu IA sur cette destination avec Premium.",
+            "budget": "Conseils IA pour économiser disponibles avec Premium.",
+            "daily_tip": "Un conseil du jour généré par IA t'attend avec Premium."
+        },
         "loading": "Chargement des conseils…",
         "error": "Impossible de charger les conseils."
     },
@@ -247,6 +268,7 @@
         "subtitle": "Les étapes de tes dernières 48 heures avant le départ, à cocher au fur et à mesure.",
         "loading": "Chargement de ton plan de départ…",
         "error": "Impossible de charger ton plan de départ.",
+        "toggle_error": "Impossible d'enregistrer cette étape. Réessaie.",
         "no_mobility": "Configure ta mobilité pour préparer ton Jour J.",
         "progress": "{{done}} sur {{total}} étapes faites",
         "progress_label": "Avancement du Jour J",
@@ -258,6 +280,11 @@
             "today": "Aujourd'hui",
             "tomorrow": "Demain",
             "later": "Dans 48 h et plus"
+        },
+        "locked": {
+            "title": "Le Mode Jour J fait partie de Premium",
+            "text": "Un plan heure par heure pour tes 48 dernières heures avant le départ, adapté à ta destination.",
+            "badge": "Disponible avec Premium"
         }
     }
 }

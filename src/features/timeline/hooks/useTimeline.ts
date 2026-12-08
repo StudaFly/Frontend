@@ -1,6 +1,8 @@
 import { useState, useMemo, useEffect } from 'react';
 import { getApiErrorMessage } from '@/core/api/errors';
 import { getTimeline, TimelineTask } from '@/core/api/timeline';
+import { useApiLocale } from '@/core/hooks/useApiLocale';
+import { useOnTabReturn } from '@/core/hooks/useOnTabReturn';
 import type { TimelineEventCategory, TimelineEvent, TimelinePeriod, TimelinePeriodId } from '../types/event';
 
 const PERIODS: TimelinePeriod[] = [
@@ -11,7 +13,7 @@ const PERIODS: TimelinePeriod[] = [
         description: "Les démarches à anticiper longtemps à l'avance",
         color: 'border-blue-400',
         bgColor: 'bg-blue-50',
-        dotColor: 'bg-blue-400',
+        dotColor: 'bg-blue-700',
     },
     {
         id: 'three-months-before',
@@ -20,7 +22,7 @@ const PERIODS: TimelinePeriod[] = [
         description: 'Le cœur de la préparation administrative',
         color: 'border-indigo-400',
         bgColor: 'bg-indigo-50',
-        dotColor: 'bg-indigo-400',
+        dotColor: 'bg-indigo-700',
     },
     {
         id: 'one-month-before',
@@ -29,7 +31,7 @@ const PERIODS: TimelinePeriod[] = [
         description: "Les dernières vérifications avant l'aventure",
         color: 'border-purple-400',
         bgColor: 'bg-purple-50',
-        dotColor: 'bg-purple-400',
+        dotColor: 'bg-purple-700',
     },
     {
         id: 'after-arrival',
@@ -38,7 +40,7 @@ const PERIODS: TimelinePeriod[] = [
         description: "Ce qu'il faut faire une fois sur place",
         color: 'border-green-400',
         bgColor: 'bg-green-50',
-        dotColor: 'bg-green-400',
+        dotColor: 'bg-green-700',
     },
 ];
 
@@ -80,12 +82,13 @@ export function useTimeline(mobilityId?: string, departureDate?: string): UseTim
     const [openPeriods, setOpenPeriods] = useState<Set<TimelinePeriodId>>(
         new Set(['six-months-before']),
     );
+    const locale = useApiLocale();
 
     useEffect(() => {
         if (!mobilityId) return;
         setIsLoading(true);
         setError(null);
-        getTimeline(mobilityId)
+        getTimeline(mobilityId, locale)
             .then(({ data }) => {
                 setTasks(data.data);
                 if (data.data.length > 0) {
@@ -95,7 +98,14 @@ export function useTimeline(mobilityId?: string, departureDate?: string): UseTim
             })
             .catch((err) => setError(getApiErrorMessage(err, 'Erreur lors du chargement de la timeline')))
             .finally(() => setIsLoading(false));
-    }, [mobilityId, departureDate]);
+    }, [mobilityId, departureDate, locale]);
+
+    useOnTabReturn(() => {
+        if (!mobilityId) return;
+        getTimeline(mobilityId, locale)
+            .then(({ data }) => setTasks(data.data))
+            .catch(() => undefined);
+    });
 
     const events = useMemo((): TimelineEvent[] =>
         tasks.map((task) => ({
@@ -107,6 +117,7 @@ export function useTimeline(mobilityId?: string, departureDate?: string): UseTim
             icon: CATEGORY_ICON[task.category] ?? 'Circle',
             isOptional: task.priority === 3,
             isCompleted: task.isCompleted,
+            isAi: task.source === 'ai',
         })),
         [tasks, departureDate],
     );

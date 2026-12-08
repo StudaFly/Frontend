@@ -5,6 +5,7 @@ import type { BudgetLifestyle } from "@/core/api/destinations";
 import { getApiErrorMessage } from "@/core/api/errors";
 import { useActiveMobility } from "@/core/hooks/useActiveMobility";
 import { NoMobilityState } from "@/features/dashboard/components/NoMobilityState";
+import { PremiumAiHint } from "@/components/shared/PremiumAiHint";
 import { TipsSection } from "@/features/guide/components/TipsSection";
 import { useDestinationTips } from "@/features/guide/hooks/useDestinationTips";
 import { BudgetBreakdown } from "../components/BudgetBreakdown";
@@ -20,7 +21,9 @@ export default function BudgetPage() {
 
     if (hasNoMobility) return <NoMobilityState message="Configure ta mobilité pour estimer ton budget sur place." />;
 
-    const savingTips = (
+    const savingTips = tips.data?.aiLocked ? (
+        <PremiumAiHint kind="budget" />
+    ) : (
         <TipsSection
             title={t("ai_content.saving_tips_title")}
             tips={tips.data?.saving}
@@ -39,14 +42,13 @@ export default function BudgetPage() {
             <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
                 <LifestyleSelector value={lifestyle} onChange={setLifestyle} />
                 {isLoading || budget.isLoading ? (
-                    <p className="text-center text-gray-400">Chargement du budget…</p>
+                    <p className="text-center text-gray-500">Chargement du budget…</p>
                 ) : budget.isError || !budget.data ? (
-                    <p className="text-center text-red-500" role="alert">
+                    <p className="text-center text-red-700" role="alert">
                         {getApiErrorMessage(budget.error, "Pas encore d'estimation pour cette destination.")}
                     </p>
                 ) : (
                     <div className="space-y-4" aria-busy={budget.isPlaceholderData}>
-                        {lifestyle === "economy" && savingTips}
                         <div className={budget.isPlaceholderData ? "opacity-60 transition-opacity" : "transition-opacity"}>
                             <BudgetBreakdown budget={budget.data} months={mobility?.stayMonths} />
                         </div>
@@ -55,7 +57,7 @@ export default function BudgetPage() {
                                 {t("budget_lifestyle.updating")}
                             </p>
                         )}
-                        {lifestyle !== "economy" && savingTips}
+                        {savingTips}
                     </div>
                 )}
             </div>

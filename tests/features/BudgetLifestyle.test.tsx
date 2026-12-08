@@ -142,7 +142,7 @@ describe("BudgetPage lifestyles", () => {
         expect(screen.getByText("Estimation")).toBeInTheDocument();
     });
 
-    it("puts the saving tips first in economy", async () => {
+    it("keeps the saving tips below the breakdown for every lifestyle", async () => {
         renderPage();
         const tips = await screen.findByRole("region", { name: "Conseils pour économiser" });
         const total = screen.getByText("900 € – 1 300 €");
@@ -152,7 +152,7 @@ describe("BudgetPage lifestyles", () => {
 
         const economyTotal = await screen.findByText("795 € – 1 093 €");
         const economyTips = screen.getByRole("region", { name: "Conseils pour économiser" });
-        expect(economyTotal.compareDocumentPosition(economyTips) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+        expect(economyTotal.compareDocumentPosition(economyTips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     it("keeps the figures on screen while switching", async () => {

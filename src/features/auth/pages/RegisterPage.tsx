@@ -119,7 +119,7 @@ export default function RegisterPage() {
                     <RegisterStepProgress currentStep={step} />
 
                     {error && (
-                        <p className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p>
+                        <p className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
                     )}
 
                     {step === 1 && (
@@ -150,7 +150,7 @@ export default function RegisterPage() {
 
                     <p className="mt-8 text-center text-gray-600">
                         Vous avez déjà un compte ?{" "}
-                        <Link to={redirect ? `/login?redirect=${encodeURIComponent(redirect)}` : "/login"} className="font-semibold text-secondary transition-colors hover:text-secondary/80">
+                        <Link to={redirect ? `/login?redirect=${encodeURIComponent(redirect)}` : "/login"} className="font-semibold text-primary-light underline underline-offset-2 transition-colors hover:text-primary-dark">
                             Se connecter
                         </Link>
                     </p>

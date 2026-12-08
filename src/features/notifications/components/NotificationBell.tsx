@@ -85,7 +85,7 @@ export function NotificationBell({ allPath = '/notifications' }: NotificationBel
                     </div>
 
                     {list.isLoading && (
-                        <p className="px-4 py-6 text-center text-sm text-gray-400">
+                        <p className="px-4 py-6 text-center text-sm text-gray-500">
                             {t('notifications.loading', { defaultValue: 'Chargement…' })}
                         </p>
                     )}

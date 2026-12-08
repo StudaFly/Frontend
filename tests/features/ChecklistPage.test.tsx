@@ -60,6 +60,8 @@ beforeEach(() => {
                     deadline: data.deadline || undefined,
                     priority: data.priority,
                     isCompleted: false,
+                    source: 'custom',
+                    links: [],
                 },
                 message: 'ok',
             },

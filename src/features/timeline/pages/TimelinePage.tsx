@@ -47,10 +47,10 @@ export default function TimelinePage() {
 
             <div className="mx-auto max-w-3xl px-4 py-8">
                 {isLoading && (
-                    <p className="text-center text-gray-400">Chargement de la timeline…</p>
+                    <p className="text-center text-gray-500">Chargement de la timeline…</p>
                 )}
                 {error && (
-                    <p className="text-center text-red-500">{error}</p>
+                    <p className="text-center text-red-700">{error}</p>
                 )}
                 {!isLoading && !error && periods.length > 0 && (
                     <div className="flex flex-col gap-5">
@@ -76,7 +76,7 @@ export default function TimelinePage() {
                     </div>
                 )}
                 {!isLoading && !error && periods.length === 0 && mobility && (
-                    <p className="text-center text-gray-400">Aucune tâche dans la timeline pour le moment.</p>
+                    <p className="text-center text-gray-500">Aucune tâche dans la timeline pour le moment.</p>
                 )}
             </div>
         </div>

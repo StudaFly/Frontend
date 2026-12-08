@@ -47,16 +47,16 @@ export function RegisterStep1({ formData, updateForm, onSubmit }: RegisterStep1P
                     id="terms"
                     checked={formData.acceptTerms as boolean}
                     onChange={updateForm("acceptTerms")}
-                    className="mt-1 h-4 w-4 shrink-0 rounded border-gray-300 text-secondary focus:ring-secondary"
+                    className="mt-1 h-4 w-4 shrink-0 rounded border-gray-500 text-primary-light focus:ring-primary-light"
                     required
                 />
                 <label htmlFor="terms" className="text-sm text-gray-600">
                     J'accepte les{" "}
-                    <a href="#" className="text-secondary transition-colors hover:text-secondary/80">
+                    <a href="#" className="text-primary-light underline underline-offset-2 transition-colors hover:text-primary-dark">
                         conditions d'utilisation
                     </a>{" "}
                     et la{" "}
-                    <a href="#" className="text-secondary transition-colors hover:text-secondary/80">
+                    <a href="#" className="text-primary-light underline underline-offset-2 transition-colors hover:text-primary-dark">
                         politique de confidentialité
                     </a>
                 </label>

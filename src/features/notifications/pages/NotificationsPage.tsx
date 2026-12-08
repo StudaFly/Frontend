@@ -60,7 +60,7 @@ export default function NotificationsPage() {
                 </div>
 
                 {isLoading && (
-                    <p className="text-center text-gray-400">{t('notifications.loading', { defaultValue: 'Chargement…' })}</p>
+                    <p className="text-center text-gray-500">{t('notifications.loading', { defaultValue: 'Chargement…' })}</p>
                 )}
                 {error && (
                     <p className="text-center text-danger">

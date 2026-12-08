@@ -1,5 +1,6 @@
 import { Map } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { PremiumAiHint } from "@/components/shared/PremiumAiHint";
 import { getApiErrorMessage } from "@/core/api/errors";
 import { useActiveMobility } from "@/core/hooks/useActiveMobility";
 import { NoMobilityState } from "@/features/dashboard/components/NoMobilityState";
@@ -26,9 +27,9 @@ export default function GuidePage() {
             </div>
             <div className="mx-auto max-w-3xl px-4 py-8">
                 {isLoading || guide.isLoading ? (
-                    <p className="text-center text-gray-400">Chargement du guide…</p>
+                    <p className="text-center text-gray-500">Chargement du guide…</p>
                 ) : guide.isError || !guide.data ? (
-                    <p className="text-center text-red-500" role="alert">
+                    <p className="text-center text-red-700" role="alert">
                         {getApiErrorMessage(guide.error, "Pas encore de guide pour cette destination.")}
                     </p>
                 ) : (
@@ -40,6 +41,7 @@ export default function GuidePage() {
                             isLoading={tips.isLoading}
                             error={tips.error}
                         />
+                        {(guide.data.aiLocked || tips.data?.aiLocked) && <PremiumAiHint kind="guide" />}
                     </div>
                 )}
             </div>

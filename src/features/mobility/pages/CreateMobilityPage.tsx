@@ -77,7 +77,7 @@ export default function CreateMobilityPage() {
 
                 <fieldset className="space-y-6">
                     <legend className="mb-6">
-                        <span className="block text-sm font-semibold text-secondary">Étape {step + 1} sur {STEPS.length}</span>
+                        <span className="block text-sm font-semibold text-primary-light">Étape {step + 1} sur {STEPS.length}</span>
                         <span className="block font-heading text-3xl font-bold text-primary-dark">{STEPS[step].title}</span>
                         <span className="mt-1 block text-gray-600">{STEPS[step].subtitle}</span>
                     </legend>
@@ -94,7 +94,7 @@ export default function CreateMobilityPage() {
                                     role="radio"
                                     aria-checked={type === value}
                                     onClick={() => setType(value)}
-                                    className={`flex items-start gap-3 rounded-xl border-2 p-4 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                                    className={`flex items-start gap-3 rounded-xl border-2 p-4 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
                                         type === value ? "border-secondary bg-secondary/10" : "border-gray-200 hover:border-gray-300"
                                     }`}
                                 >
@@ -122,7 +122,7 @@ export default function CreateMobilityPage() {
                                 min={todayIso()}
                                 value={departureDate}
                                 onChange={(e) => setDepartureDate(e.target.value)}
-                                className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary"
+                                className="w-full rounded-lg border border-gray-500 px-4 py-3 focus:border-primary-light focus:outline-none focus:ring-2 focus:ring-primary-light"
                             />
                         </div>
                     )}
@@ -139,7 +139,7 @@ export default function CreateMobilityPage() {
                                 maxLength={255}
                                 onChange={(e) => setSchool(e.target.value)}
                                 placeholder="ex : Universitat de Barcelona"
-                                className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary"
+                                className="w-full rounded-lg border border-gray-500 px-4 py-3 focus:border-primary-light focus:outline-none focus:ring-2 focus:ring-primary-light"
                             />
                         </div>
                     )}

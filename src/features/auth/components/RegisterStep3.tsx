@@ -39,7 +39,7 @@ export function RegisterStep3({
 
                     <label
                         htmlFor="avatar-upload"
-                        className="absolute bottom-0 right-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-secondary text-white shadow-md transition-colors hover:bg-secondary/80"
+                        className="absolute bottom-0 right-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-secondary text-primary-dark shadow-md transition-colors hover:bg-secondary/80"
                     >
                         <Camera size={18} />
                         <input
@@ -86,7 +86,7 @@ export function RegisterStep3({
             </div>
 
             <div className="text-center">
-                <button type="submit" className="text-sm text-gray-400 transition-colors hover:text-gray-600">
+                <button type="submit" className="text-sm text-gray-500 transition-colors hover:text-gray-600">
                     Passer cette étape
                 </button>
             </div>

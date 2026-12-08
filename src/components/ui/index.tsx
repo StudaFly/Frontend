@@ -4,7 +4,7 @@ type Variant = "primary" | "outline" | "ghost" | "danger";
 
 const VARIANTS: Record<Variant, string> = {
     primary: "bg-primary-light text-white hover:bg-primary",
-    outline: "border border-gray-300 bg-white text-primary-dark hover:bg-gray-50",
+    outline: "border border-gray-500 bg-white text-primary-dark hover:bg-gray-50",
     ghost: "text-primary-dark hover:bg-gray-100",
     danger: "bg-red-600 text-white hover:bg-red-700",
 };
@@ -17,7 +17,7 @@ export function Button({
     return (
         <button
             {...props}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
         />
     );
 }
@@ -82,7 +82,7 @@ export function Field({ label, children, hint }: { label: string; children: Reac
     );
 }
 
-const INPUT = "w-full min-h-[44px] rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-primary-light focus:outline-none focus:ring-1 focus:ring-primary-light";
+const INPUT = "w-full min-h-[44px] rounded-lg border border-gray-500 bg-white px-3 py-2 text-sm focus:border-primary-light focus:outline-none focus:ring-1 focus:ring-primary-light";
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
     return <input {...props} className={`${INPUT} ${props.className ?? ""}`} />;

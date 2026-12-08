@@ -3,6 +3,7 @@ import { onSessionExpired } from "@/core/api/client";
 import { getMe } from "@/core/api/users";
 import { useSessionStore } from "@/core/auth/sessionStore";
 import { tokenStorage } from "@/core/auth/tokenStorage";
+import { useOnTabReturn } from "@/core/hooks/useOnTabReturn";
 
 /** Boots the session store: reads the stored session, then revalidates it against the API. */
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -35,6 +36,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             cancelled = true;
         };
     }, []);
+
+    // Name, avatar, language or Premium may have changed on another device.
+    useOnTabReturn(() => {
+        if (!tokenStorage.hasSession() || !useSessionStore.getState().user) return;
+        useSessionStore
+            .getState()
+            .refreshUser()
+            .catch(() => {
+                // 401 → onSessionExpired already logged out; network error → keep the cached user.
+            });
+    });
 
     return <>{children}</>;
 }

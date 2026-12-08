@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import i18n from "@/core/i18n";
+import { useSessionStore } from "@/core/auth/sessionStore";
 import { useDestinationGuide, guideQueryKey } from "@/features/guide/hooks/useDestinationGuide";
 import { useDestinationTips, tipsQueryKey } from "@/features/guide/hooks/useDestinationTips";
 import { useDailyTip, dailyTipQueryKey } from "@/features/dashboard/hooks/useDailyTip";
@@ -21,15 +21,15 @@ beforeEach(() => {
     vi.mocked(getDailyTip).mockResolvedValue(reply({ locale: "fr", tip: "Bois de l'eau" }));
 });
 
-afterEach(async () => {
-    await act(() => i18n.changeLanguage("fr"));
+afterEach(() => {
+    act(() => useSessionStore.setState({ user: null }));
 });
 
 describe("AI content hooks", () => {
     it("use the language in their query keys", () => {
-        expect(guideQueryKey("d1", "es")).toEqual(["guide", "d1", "es"]);
-        expect(tipsQueryKey("d1", "fr")).toEqual(["tips", "d1", "fr"]);
-        expect(dailyTipQueryKey("m1", "en-GB")).toEqual(["daily-tip", "m1", "en-GB"]);
+        expect(guideQueryKey("d1", "es", true)).toEqual(["guide", "d1", "es", true]);
+        expect(tipsQueryKey("d1", "fr", false)).toEqual(["tips", "d1", "fr", false]);
+        expect(dailyTipQueryKey("m1", "en-GB", true)).toEqual(["daily-tip", "m1", "en-GB", true]);
     });
 
     it("load the guide in French by default", async () => {
@@ -39,8 +39,12 @@ describe("AI content hooks", () => {
         expect(getDestinationGuide).toHaveBeenCalledWith("d1", "fr");
     });
 
-    it("follow the UI language", async () => {
-        await act(() => i18n.changeLanguage("en"));
+    it("follow the profile language", async () => {
+        act(() =>
+            useSessionStore.setState({
+                user: { firstName: "Lucas", lastName: "Martin", email: "l@example.com", avatar: null, avatarType: "emoji", locale: "en-GB" },
+            }),
+        );
         const { result } = renderHook(() => useDestinationTips("d1"), { wrapper: createQueryWrapper() });
 
         await waitFor(() => expect(result.current.data?.saving).toEqual(["Cuisine"]));
