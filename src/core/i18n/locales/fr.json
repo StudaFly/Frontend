@@ -10,7 +10,8 @@
         "destinations": "Destinations",
         "about": "À propos",
         "login": "Connexion",
-        "signup": "S'inscrire"
+        "signup": "S'inscrire",
+        "documents": "Documents"
     },
     "home": {
         "stats": {
@@ -219,10 +220,26 @@
             "optional_label": "Étape facultative"
         },
         "periods": {
-            "six-months-before":   { "label": "6 mois avant le départ",  "shortLabel": "J-6 mois",  "description": "Poser les bases administratives et financières" },
-            "three-months-before": { "label": "3 mois avant le départ",  "shortLabel": "J-3 mois",  "description": "Concrétiser le logement et les démarches santé" },
-            "one-month-before":    { "label": "1 mois avant le départ",  "shortLabel": "J-1 mois",  "description": "Finaliser les préparatifs pratiques" },
-            "after-arrival":       { "label": "Après l'arrivée",          "shortLabel": "À l'arrivée", "description": "Vous y êtes ! Les démarches du premier mois" }
+            "six-months-before": {
+                "label": "6 mois avant le départ",
+                "shortLabel": "J-6 mois",
+                "description": "Poser les bases administratives et financières"
+            },
+            "three-months-before": {
+                "label": "3 mois avant le départ",
+                "shortLabel": "J-3 mois",
+                "description": "Concrétiser le logement et les démarches santé"
+            },
+            "one-month-before": {
+                "label": "1 mois avant le départ",
+                "shortLabel": "J-1 mois",
+                "description": "Finaliser les préparatifs pratiques"
+            },
+            "after-arrival": {
+                "label": "Après l'arrivée",
+                "shortLabel": "À l'arrivée",
+                "description": "Vous y êtes ! Les démarches du premier mois"
+            }
         }
     },
     "notifications": {
@@ -286,5 +303,97 @@
             "text": "Un plan heure par heure pour tes 48 dernières heures avant le départ, adapté à ta destination.",
             "badge": "Disponible avec Premium"
         }
+    },
+    "documents": {
+        "title": "Documents",
+        "subtitle": "Stockage sécurisé et chiffré · visible par toi seul·e",
+        "search_placeholder": "Rechercher un document...",
+        "add": "Ajouter un document",
+        "categories": {
+            "identity": "Identité",
+            "visa_admin": "Visa & Admin",
+            "insurance": "Assurance",
+            "university": "Université",
+            "other": "Autre"
+        },
+        "status": {
+            "valid": "Valide",
+            "expiring_soon": "Bientôt expiré",
+            "expired": "Expiré",
+            "no_expiry": "Sans date d'expiration"
+        },
+        "expires_in": "Expire dans {{count}} j",
+        "expires_today": "Expire aujourd'hui",
+        "expires_tomorrow": "Expire demain",
+        "empty_section": "Aucun document · Glisse un fichier ici ou clique sur « Ajouter »",
+        "no_results": "Aucun document ne correspond à « {{query}} ».",
+        "no_mobility": "Crée ta mobilité pour ranger tes documents de voyage au même endroit.",
+        "create_mobility": "Créer ma mobilité",
+        "load_error": "Impossible de charger tes documents.",
+        "retry": "Réessayer",
+        "usage": "{{used}} utilisés sur {{quota}}",
+        "drop_here": "Dépose ton fichier pour l'ajouter",
+        "drop_hint": "PDF, JPEG ou PNG · {{max}} maximum",
+        "choose_file": "Choisir un fichier",
+        "upload": {
+            "title": "Nouveau document",
+            "name": "Nom du document",
+            "category": "Catégorie",
+            "has_expiry": "Ce document a une date d'expiration",
+            "expiry": "Date d'expiration",
+            "expiry_hint": "On te prévient 90, 30 et 7 jours avant.",
+            "suggest_expiry": "Conseillé : ce type de document a souvent une date de validité.",
+            "linked_task": "Lié à la tâche « {{title}} »",
+            "complete_task": "Marquer la tâche comme faite",
+            "privacy": "Chiffré dès réception. Ni ton école ni l'équipe StudaFly n'y ont accès.",
+            "submit": "Enregistrer",
+            "cancel": "Annuler",
+            "progress": "Envoi sécurisé… {{percent}} %",
+            "success": "Document ajouté et chiffré",
+            "change_file": "Changer de fichier"
+        },
+        "errors": {
+            "too_large": "Ce fichier fait {{size}} : la limite est de {{max}}.",
+            "unsupported": "Format non pris en charge : choisis un PDF, une image JPEG ou PNG.",
+            "quota": "Ton espace de stockage est plein. Supprime un document pour en ajouter un autre.",
+            "too_many": "Tu as ajouté beaucoup de documents récemment. Réessaie dans un moment.",
+            "not_found": "Ce document n'existe plus.",
+            "unavailable": "Le stockage des documents est momentanément indisponible. Réessaie plus tard.",
+            "upload_failed": "Le document n'a pas été ajouté",
+            "update_failed": "Les modifications n'ont pas été enregistrées",
+            "delete_failed": "Le document n'a pas été supprimé",
+            "preview_failed": "Impossible d'afficher le document.",
+            "too_large_server": "Ce fichier est trop volumineux."
+        },
+        "detail": {
+            "category": "Catégorie",
+            "validity": "Validité",
+            "size": "Taille",
+            "added": "Ajouté le",
+            "checklist": "Checklist",
+            "linked": "Lié à une tâche",
+            "download": "Télécharger",
+            "edit": "Modifier",
+            "delete": "Supprimer",
+            "renew": "Pense à le renouveler, puis ajoute la nouvelle version ou mets à jour sa date d'expiration.",
+            "close": "Fermer"
+        },
+        "edit": {
+            "title": "Modifier le document",
+            "save": "Enregistrer",
+            "saved": "Modifications enregistrées"
+        },
+        "delete": {
+            "title": "Supprimer le document ?",
+            "description": "« {{name}} » sera définitivement supprimé. Cette action est irréversible.",
+            "confirm": "Supprimer",
+            "done": "Document supprimé"
+        },
+        "task": {
+            "add": "Ajouter le document",
+            "add_another": "Ajouter un autre document",
+            "open": "Ouvrir le document {{name}}"
+        },
+        "offline_note": "L'accès hors-ligne est disponible dans l'application mobile."
     }
 }

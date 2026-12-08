@@ -9,6 +9,9 @@ export function notificationLink(notification: AppNotification): string | null {
             return '/checklist';
         case 'invitation_accepted':
             return '/org/invitations';
+        case 'document_expiring':
+        case 'document_expired':
+            return notification.data.documentId ? `/documents?open=${notification.data.documentId}` : '/documents';
         default:
             return null;
     }

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarClock, ClipboardCheck, Clock, Map, PlaneTakeoff, Star, Wallet, type LucideIcon } from "lucide-react";
+import { CalendarClock, ClipboardCheck, Clock, FolderLock, Map, PlaneTakeoff, Star, Wallet, type LucideIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { getProgress } from "@/core/api/mobilities";
 import type { TimelineTask } from "@/core/api/timeline";
@@ -24,6 +24,7 @@ const CATEGORY_COLORS: Record<TimelineTask["category"], string> = {
 const QUICK_LINKS: { to: string; labelKey: string; icon: LucideIcon; premium?: true }[] = [
     { to: "/timeline", labelKey: "navbar.timeline", icon: Clock },
     { to: "/checklist", labelKey: "navbar.checklist", icon: ClipboardCheck },
+    { to: "/documents", labelKey: "navbar.documents", icon: FolderLock },
     { to: "/budget", labelKey: "navbar.budget", icon: Wallet },
     { to: "/guide", labelKey: "navbar.guide", icon: Map },
     { to: "/jourj", labelKey: "navbar.jourj", icon: PlaneTakeoff, premium: true },
@@ -164,7 +165,7 @@ export default function DashboardPage() {
                     </ul>
                 </section>
 
-                <nav className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:col-span-2" aria-label="Accès rapides">
+                <nav className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-2 lg:grid-cols-6" aria-label="Accès rapides">
                     {QUICK_LINKS.map(({ to, labelKey, icon: Icon, premium: premiumOnly }) => (
                         <Link
                             key={to}

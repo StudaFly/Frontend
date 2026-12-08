@@ -90,14 +90,9 @@ export default function OrgStudentDetailPage() {
                                     </div>
                                 ))}
                             </div>
-                            <h3 className="mt-4 text-sm font-semibold text-primary-dark">Documents (statut uniquement)</h3>
-                            {m.documents.length === 0 ? (
-                                <p className="text-sm text-gray-500">Aucun document déposé.</p>
-                            ) : (
-                                <ul className="mt-1 text-sm text-gray-700">
-                                    {m.documents.map((d) => <li key={d.id}>✓ {d.category ?? "Document"} — déposé le {formatDate(d.uploadedAt)}</li>)}
-                                </ul>
-                            )}
+                            <p className="mt-4 text-sm text-gray-500">
+                                Les documents de l'étudiant sont privés : suivez les tâches de la checklist (ex. « Scanner ton passeport »).
+                            </p>
                             <div className="mt-4 border-t border-gray-100 pt-4 text-sm">
                                 <span className="font-semibold">Conseiller : </span>
                                 {m.advisor ? `${m.advisor.name}${m.assignment === "override" ? " (affectation manuelle)" : " (périmètre)"}` : <span className="text-amber-700">non affecté</span>}

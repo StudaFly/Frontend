@@ -93,6 +93,7 @@ describe("student pages", () => {
         expect(within(shortcuts).getAllByRole("link").map((link) => link.textContent?.trim())).toEqual([
             "Timeline",
             "Checklist",
+            "Documents",
             "Budget",
             "Guide",
             "Jour J(Premium)",

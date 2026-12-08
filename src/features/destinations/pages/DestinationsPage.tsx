@@ -14,7 +14,10 @@ export default function DestinationsPage() {
         setIsLoading(true);
         setError(null);
         getDestinations(query || undefined)
-            .then(({ data }) => setDestinations(data.data))
+            .then(({ data }) => {
+                if (!Array.isArray(data?.data)) throw new Error("Unexpected response");
+                setDestinations(data.data);
+            })
             .catch(() => setError("Impossible de charger les destinations."))
             .finally(() => setIsLoading(false));
     }, []);

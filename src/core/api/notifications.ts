@@ -6,7 +6,9 @@ export type NotificationType =
     | 'task_due_today'
     | 'task_overdue'
     | 'organization_invitation'
-    | 'invitation_accepted';
+    | 'invitation_accepted'
+    | 'document_expiring'
+    | 'document_expired';
 
 export interface AppNotification {
     id: string;

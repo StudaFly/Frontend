@@ -23,7 +23,13 @@ const auth = vi.hoisted(() => ({
 
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
-vi.mock("@/core/api/users", () => ({ updateMe: vi.fn(), deleteMe: vi.fn(), exportMe: vi.fn(), leaveOrganization: vi.fn() }));
+vi.mock("@/core/api/users", () => ({
+    updateMe: vi.fn(),
+    deleteMe: vi.fn(),
+    exportMe: vi.fn(),
+    exportArchive: vi.fn(),
+    leaveOrganization: vi.fn(),
+}));
 vi.mock("@/core/hooks/useActiveMobility", () => ({
     useActiveMobility: () => ({
         mobility: {
@@ -40,7 +46,7 @@ vi.mock("@/core/hooks/useActiveMobility", () => ({
 }));
 
 import { toast } from "sonner";
-import { deleteMe, updateMe } from "@/core/api/users";
+import { deleteMe, exportArchive, updateMe } from "@/core/api/users";
 
 function renderProfilePage() {
     const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
@@ -161,5 +167,30 @@ describe("ProfilePage", () => {
             await waitFor(() => expect(toast.error).toHaveBeenCalled());
             expect(auth.updateUser).not.toHaveBeenCalled();
         });
+    });
+
+    it("downloads the ZIP archive of the data and documents", async () => {
+        const blob = new Blob(["zip"], { type: "application/zip" });
+        vi.mocked(exportArchive).mockResolvedValue({ blob, filename: "studafly-export-2027-01-15.zip" });
+        const createObjectURL = vi.fn(() => "blob:export");
+        Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() });
+        const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
+        renderProfilePage();
+
+        await userEvent.click(screen.getByRole("button", { name: "Exporter mes données (ZIP)" }));
+
+        await waitFor(() => expect(click).toHaveBeenCalled());
+        expect(createObjectURL).toHaveBeenCalledWith(blob);
+        expect((click.mock.instances[0] as unknown as HTMLAnchorElement).download).toBe("studafly-export-2027-01-15.zip");
+        click.mockRestore();
+    });
+
+    it("explains the export rate limit", async () => {
+        vi.mocked(exportArchive).mockRejectedValue({ isAxiosError: true, response: { status: 429, data: {} } });
+        renderProfilePage();
+
+        await userEvent.click(screen.getByRole("button", { name: "Exporter mes données (ZIP)" }));
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining("Réessaie dans une heure")));
     });
 });
