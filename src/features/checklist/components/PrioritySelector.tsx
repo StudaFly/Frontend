@@ -26,7 +26,7 @@ export function PrioritySelector({ value, onChange }: PrioritySelectorProps) {
                         className={`flex-1 rounded-xl border-2 py-2 text-sm font-semibold transition-colors ${
                             isSelected
                                 ? `${config.text} border-current`
-                                : 'border-gray-200 text-gray-400 hover:border-gray-300'
+                                : 'border-gray-200 text-gray-500 hover:border-gray-300'
                         }`}
                     >
                         {priorityLabel(p)}

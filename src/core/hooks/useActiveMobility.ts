@@ -9,6 +9,7 @@ export function useActiveMobility() {
     const mobilities = useQuery({
         queryKey: MOBILITIES_QUERY_KEY,
         queryFn: async () => (await getMobilities()).data.data,
+        refetchOnWindowFocus: 'always',
     });
     const mobility = mobilities.data?.[0];
 

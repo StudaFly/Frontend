@@ -7,6 +7,7 @@ import { CategoryTabs } from '../components/CategoryTabs';
 import { TaskList } from '../components/TaskList';
 import { AddTaskFab } from '../components/AddTaskFab';
 import { AddTaskModal } from '../components/AddTaskModal';
+import { AiChecklistUpgrade } from '../components/AiChecklistUpgrade';
 import { getMobilities } from '@/core/api/mobilities';
 import { NoMobilityState } from '@/features/dashboard/components/NoMobilityState';
 
@@ -33,6 +34,7 @@ export default function ChecklistPage() {
 
     const {
         tasks,
+        allTasks,
         completedCount,
         totalCount,
         activeCategory,
@@ -45,6 +47,7 @@ export default function ChecklistPage() {
         openModal,
         closeModal,
         addTask,
+        reload,
     } = useChecklist(mobilityId);
 
     if (mobilityError) {
@@ -57,13 +60,16 @@ export default function ChecklistPage() {
 
             <div className="mx-auto max-w-3xl px-4 py-8">
                 {isLoading && (
-                    <p className="text-center text-gray-400">Chargement des tâches…</p>
+                    <p className="text-center text-gray-500">Chargement des tâches…</p>
                 )}
                 {error && (
-                    <p className="text-center text-red-500">{error}</p>
+                    <p className="text-center text-red-700">{error}</p>
                 )}
                 {!isLoading && !error && (
                     <div className="flex flex-col gap-5">
+                        {mobilityId && (
+                            <AiChecklistUpgrade mobilityId={mobilityId} tasks={allTasks} onUpgraded={reload} />
+                        )}
                         <CategoryTabs
                             categories={categories}
                             activeCategory={activeCategory}

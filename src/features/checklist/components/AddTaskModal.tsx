@@ -61,7 +61,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                     </h2>
                     <button
                         onClick={onClose}
-                        className="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+                        className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-600"
                         aria-label={t('checklist.modal.close_aria')}
                     >
                         <X size={20} />
@@ -77,7 +77,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                             value={form.title}
                             onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                             placeholder={t('checklist.modal.title_placeholder')}
-                            className="w-full rounded-xl border-2 border-transparent bg-gray-50 px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary-dark"
+                            className="w-full rounded-xl border border-gray-500 bg-white px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary-dark focus:ring-1 focus:ring-primary-dark"
                         />
                     </ModalFormField>
 
@@ -91,7 +91,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                                     category: e.target.value as NewTaskFormData['category'],
                                 }))
                             }
-                            className="w-full rounded-xl border-2 border-transparent bg-gray-50 px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary-dark"
+                            className="w-full rounded-xl border border-gray-500 bg-white px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary-dark focus:ring-1 focus:ring-primary-dark"
                         >
                             {taskCategories.map((cat) => (
                                 <option key={cat.key} value={cat.key}>
@@ -118,7 +118,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                             type="date"
                             value={form.deadline}
                             onChange={(e) => setForm((f) => ({ ...f, deadline: e.target.value }))}
-                            className="w-full rounded-xl border-2 border-transparent bg-gray-50 px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary-dark"
+                            className="w-full rounded-xl border border-gray-500 bg-white px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary-dark focus:ring-1 focus:ring-primary-dark"
                         />
                     </ModalFormField>
 
@@ -134,7 +134,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                                 setForm((f) => ({ ...f, description: e.target.value }))
                             }
                             placeholder={t('checklist.modal.description_placeholder')}
-                            className="w-full resize-none rounded-xl border-2 border-transparent bg-gray-50 px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary-dark"
+                            className="w-full resize-none rounded-xl border border-gray-500 bg-white px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary-dark focus:ring-1 focus:ring-primary-dark"
                         />
                     </ModalFormField>
 

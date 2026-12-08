@@ -9,6 +9,13 @@
         font-family: "Inter", sans-serif;
     }
 
+    /* Tailwind's default placeholder grey is below 4.5:1 on white. */
+    input::placeholder,
+    textarea::placeholder {
+        color: #6b7280;
+        opacity: 1;
+    }
+
     h1,
     h2,
     h3,

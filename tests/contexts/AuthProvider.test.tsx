@@ -2,6 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthProvider } from "@/contexts/AuthProvider";
 import { useAuth } from "@/contexts/AuthContext";
+import { useSessionStore } from "@/core/auth/sessionStore";
 import { tokenStorage } from "@/core/auth/tokenStorage";
 import type { ApiUser } from "@/core/api/users";
 
@@ -24,6 +25,11 @@ const apiUser: ApiUser = {
     email: "lucas@example.com",
     name: "Lucas Martin",
     role: "student",
+    accountType: 'student',
+    orgRole: null,
+    organization: null,
+    premium: { active: false, source: null, until: null },
+    mfaEnabled: false,
     institutionId: null,
     isPremium: false,
     emailVerified: false,
@@ -31,6 +37,7 @@ const apiUser: ApiUser = {
     avatarEmoji: "🚀",
     phone: null,
     enableNotifications: true,
+    locale: "es",
     createdAt: "2026-09-30T00:00:00Z",
 };
 
@@ -72,6 +79,7 @@ describe("AuthProvider", () => {
         expect(screen.getByTestId("state")).toHaveTextContent("restoring");
         await waitFor(() => expect(screen.getByTestId("state")).toHaveTextContent("in"));
         expect(screen.getByTestId("name")).toHaveTextContent("Lucas|Martin|🚀");
+        expect(useSessionStore.getState().user?.locale).toBe("es");
     });
 
     it("starts a session and stores the tokens", async () => {
@@ -99,5 +107,32 @@ describe("AuthProvider", () => {
         expect(screen.getByTestId("state")).toHaveTextContent("out");
         expect(tokenStorage.hasSession()).toBe(false);
         expect(apiLogout).toHaveBeenCalledWith("a");
+    });
+
+    it("reloads the profile changed on another device when the tab is shown again", async () => {
+        tokenStorage.setTokens("a", "r");
+        vi.mocked(getMe).mockResolvedValue({ data: { data: apiUser, message: "OK" } } as never);
+        renderProbe();
+        await waitFor(() => expect(screen.getByTestId("name")).toHaveTextContent("Lucas|Martin|🚀"));
+        vi.mocked(getMe).mockResolvedValue({
+            data: { data: { ...apiUser, name: "Lucas Bernard", avatarEmoji: "🌍", locale: "en-GB" }, message: "OK" },
+        } as never);
+
+        act(() => {
+            document.dispatchEvent(new Event("visibilitychange"));
+        });
+
+        await waitFor(() => expect(screen.getByTestId("name")).toHaveTextContent("Lucas|Bernard|🌍"));
+        expect(useSessionStore.getState().user?.locale).toBe("en-GB");
+    });
+
+    it("does not ask for the profile on tab return when logged out", () => {
+        renderProbe();
+
+        act(() => {
+            document.dispatchEvent(new Event("visibilitychange"));
+        });
+
+        expect(getMe).not.toHaveBeenCalled();
     });
 });

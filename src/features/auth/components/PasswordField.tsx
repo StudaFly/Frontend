@@ -25,7 +25,7 @@ export function PasswordField({
         <button
             type="button"
             onClick={() => setShow((v) => !v)}
-            className="text-gray-400 hover:text-gray-600"
+            className="text-gray-500 hover:text-gray-600"
         >
             {show ? <EyeOff size={20} /> : <Eye size={20} />}
         </button>

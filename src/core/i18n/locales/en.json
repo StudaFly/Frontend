@@ -5,11 +5,13 @@
         "checklist": "Checklist",
         "budget": "Budget",
         "guide": "Guide",
+        "jourj": "Departure day",
         "home": "Home",
         "destinations": "Destinations",
         "about": "About",
         "login": "Login",
-        "signup": "Sign Up"
+        "signup": "Sign Up",
+        "documents": "Documents"
     },
     "home": {
         "stats": {
@@ -147,6 +149,18 @@
         "cover": {
             "alt": "Cover",
             "change_btn": "Change cover"
+        },
+        "content_language": {
+            "title": "Content language",
+            "description": "Language of the guide, tips, departure day and the tasks of your next mobilities. The interface does not change.",
+            "tasks_note": "Tasks already created keep their language.",
+            "saved": "Content language updated",
+            "error": "Could not change the content language",
+            "languages": {
+                "fr": "Français",
+                "en-GB": "English",
+                "es": "Español"
+            }
         }
     },
     "checklist": {
@@ -157,7 +171,9 @@
         },
         "task": {
             "mark_complete": "Mark as completed",
-            "mark_incomplete": "Mark as incomplete"
+            "mark_incomplete": "Mark as incomplete",
+            "sources_title": "Official sources",
+            "new_tab": "(opens in a new tab)"
         },
         "empty": {
             "title": "No tasks in this category",
@@ -204,10 +220,180 @@
             "optional_label": "Optional step"
         },
         "periods": {
-            "six-months-before":   { "label": "6 months before departure", "shortLabel": "D-6 months", "description": "Lay the administrative and financial foundations" },
-            "three-months-before": { "label": "3 months before departure", "shortLabel": "D-3 months", "description": "Finalise housing and health formalities" },
-            "one-month-before":    { "label": "1 month before departure",  "shortLabel": "D-1 month",  "description": "Wrap up practical preparations" },
-            "after-arrival":       { "label": "After arrival",             "shortLabel": "On arrival", "description": "You're there! First-month formalities" }
+            "six-months-before": {
+                "label": "6 months before departure",
+                "shortLabel": "D-6 months",
+                "description": "Lay the administrative and financial foundations"
+            },
+            "three-months-before": {
+                "label": "3 months before departure",
+                "shortLabel": "D-3 months",
+                "description": "Finalise housing and health formalities"
+            },
+            "one-month-before": {
+                "label": "1 month before departure",
+                "shortLabel": "D-1 month",
+                "description": "Wrap up practical preparations"
+            },
+            "after-arrival": {
+                "label": "After arrival",
+                "shortLabel": "On arrival",
+                "description": "You're there! First-month formalities"
+            }
         }
+    },
+    "notifications": {
+        "title": "Notifications",
+        "unread": "Unread",
+        "delete": "Delete",
+        "mark_all_read": "Mark all as read",
+        "see_all": "See all notifications",
+        "loading": "Loading…",
+        "error": "Could not load notifications.",
+        "empty": "No notifications yet.",
+        "empty_unread": "All caught up!",
+        "filter_all": "All",
+        "filter_unread": "Unread ({{count}})",
+        "bell_label_unread": "Notifications ({{count}} unread)"
+    },
+    "ai_content": {
+        "daily_tip_title": "Tip of the day",
+        "cultural_tips_title": "Cultural tips",
+        "saving_tips_title": "Tips to save money",
+        "notice": "Written with the help of AI: check the official information.",
+        "badge": "AI",
+        "badge_label": "AI-generated content, check the official information",
+        "premium_hint": {
+            "guide": "More AI content about this destination with Premium.",
+            "budget": "AI saving tips available with Premium.",
+            "daily_tip": "An AI tip of the day is waiting for you with Premium."
+        },
+        "loading": "Loading tips…",
+        "error": "Unable to load the tips."
+    },
+    "budget_lifestyle": {
+        "label": "Lifestyle",
+        "economy": "Thrifty",
+        "standard": "Standard",
+        "comfort": "Comfort",
+        "estimate": "Estimate",
+        "updating": "Updating the budget…"
+    },
+    "jourj": {
+        "kicker": "Departure day mode",
+        "title": "Departure day",
+        "subtitle": "The steps of your last 48 hours before departure, to tick off as you go.",
+        "loading": "Loading your departure plan…",
+        "error": "Couldn't load your departure plan.",
+        "toggle_error": "Couldn't save this step. Try again.",
+        "no_mobility": "Set up your mobility to prepare your departure day.",
+        "progress": "{{done}} of {{total}} steps done",
+        "progress_label": "Departure day progress",
+        "past": "Overdue",
+        "preview_title": "Your departure day plan, to follow during your last 2 days",
+        "preview_days_one": "Departure in {{count}} day: you can already have a look.",
+        "preview_days_other": "Departure in {{count}} days: you can already have a look.",
+        "windows": {
+            "today": "Today",
+            "tomorrow": "Tomorrow",
+            "later": "In 48 hours or more"
+        },
+        "locked": {
+            "title": "Departure day mode is part of Premium",
+            "text": "An hour-by-hour plan for your last 48 hours before departure, tailored to your destination.",
+            "badge": "Available with Premium"
+        }
+    },
+    "documents": {
+        "title": "Documents",
+        "subtitle": "Secure, encrypted storage · visible to you only",
+        "search_placeholder": "Search a document...",
+        "add": "Add a document",
+        "categories": {
+            "identity": "Identity",
+            "visa_admin": "Visa & Admin",
+            "insurance": "Insurance",
+            "university": "University",
+            "other": "Other"
+        },
+        "status": {
+            "valid": "Valid",
+            "expiring_soon": "Expiring soon",
+            "expired": "Expired",
+            "no_expiry": "No expiry date"
+        },
+        "expires_in": "Expires in {{count}} d",
+        "expires_today": "Expires today",
+        "expires_tomorrow": "Expires tomorrow",
+        "empty_section": "No document · Drop a file here or click “Add”",
+        "no_results": "No document matches “{{query}}”.",
+        "no_mobility": "Create your mobility to keep your travel documents in one place.",
+        "create_mobility": "Create my mobility",
+        "load_error": "Unable to load your documents.",
+        "retry": "Retry",
+        "usage": "{{used}} used out of {{quota}}",
+        "drop_here": "Drop your file to add it",
+        "drop_hint": "PDF, JPEG or PNG · {{max}} max",
+        "choose_file": "Choose a file",
+        "upload": {
+            "title": "New document",
+            "name": "Document name",
+            "category": "Category",
+            "has_expiry": "This document has an expiry date",
+            "expiry": "Expiry date",
+            "expiry_hint": "We remind you 90, 30 and 7 days before.",
+            "suggest_expiry": "Recommended: this kind of document usually has a validity date.",
+            "linked_task": "Linked to the task “{{title}}”",
+            "complete_task": "Mark the task as done",
+            "privacy": "Encrypted on arrival. Neither your school nor the StudaFly team can access it.",
+            "submit": "Save",
+            "cancel": "Cancel",
+            "progress": "Secure upload… {{percent}} %",
+            "success": "Document added and encrypted",
+            "change_file": "Change file"
+        },
+        "errors": {
+            "too_large": "This file is {{size}}: the limit is {{max}}.",
+            "unsupported": "Unsupported format: choose a PDF, a JPEG or PNG image.",
+            "quota": "Your storage is full. Delete a document to add another one.",
+            "too_many": "You added many documents recently. Try again in a moment.",
+            "not_found": "This document no longer exists.",
+            "unavailable": "Document storage is temporarily unavailable. Try again later.",
+            "upload_failed": "The document was not added",
+            "update_failed": "The changes were not saved",
+            "delete_failed": "The document was not deleted",
+            "preview_failed": "Unable to display the document.",
+            "too_large_server": "This file is too large."
+        },
+        "detail": {
+            "category": "Category",
+            "validity": "Validity",
+            "size": "Size",
+            "added": "Added on",
+            "checklist": "Checklist",
+            "linked": "Linked to a task",
+            "download": "Download",
+            "edit": "Edit",
+            "delete": "Delete",
+            "renew": "Remember to renew it, then add the new version or update its expiry date.",
+            "close": "Close"
+        },
+        "edit": {
+            "title": "Edit the document",
+            "save": "Save",
+            "saved": "Changes saved"
+        },
+        "delete": {
+            "title": "Delete the document?",
+            "description": "“{{name}}” will be permanently deleted. This cannot be undone.",
+            "confirm": "Delete",
+            "done": "Document deleted"
+        },
+        "task": {
+            "add": "Add the document",
+            "add_another": "Add another document",
+            "open": "Open the document {{name}}"
+        },
+        "offline_note": "Offline access is available in the mobile app."
     }
 }

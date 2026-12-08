@@ -1,6 +1,8 @@
 import { useState, useMemo, useEffect } from 'react';
 import { getApiErrorMessage } from '@/core/api/errors';
 import { getTasks, createTask, completeTask } from '@/core/api/checklist';
+import { useApiLocale } from '@/core/hooks/useApiLocale';
+import { useOnTabReturn } from '@/core/hooks/useOnTabReturn';
 import type { Task, TaskCategory, NewTaskFormData } from '../types/task';
 
 interface UseChecklistReturn {
@@ -18,6 +20,7 @@ interface UseChecklistReturn {
     openModal: () => void;
     closeModal: () => void;
     addTask: (data: NewTaskFormData) => void;
+    reload: () => void;
 }
 
 export function useChecklist(mobilityId?: string): UseChecklistReturn {
@@ -27,15 +30,25 @@ export function useChecklist(mobilityId?: string): UseChecklistReturn {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+    const [version, setVersion] = useState(0);
+    const locale = useApiLocale();
+
     useEffect(() => {
         if (!mobilityId) return;
         setIsLoading(true);
         setError(null);
-        getTasks(mobilityId)
+        getTasks(mobilityId, locale)
             .then(({ data }) => setAllTasks(data.data))
             .catch((err) => setError(getApiErrorMessage(err, 'Erreur lors du chargement des tâches')))
             .finally(() => setIsLoading(false));
-    }, [mobilityId]);
+    }, [mobilityId, version, locale]);
+
+    useOnTabReturn(() => {
+        if (!mobilityId) return;
+        getTasks(mobilityId, locale)
+            .then(({ data }) => setAllTasks(data.data))
+            .catch(() => undefined);
+    });
 
     const tasks = useMemo(
         () =>
@@ -101,5 +114,6 @@ export function useChecklist(mobilityId?: string): UseChecklistReturn {
         openModal,
         closeModal,
         addTask,
+        reload: () => setVersion((v) => v + 1),
     };
 }

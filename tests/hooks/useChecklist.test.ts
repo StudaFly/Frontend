@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { renderHook, act, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useChecklist } from '@/features/checklist/hooks/useChecklist';
 import { TASKS } from '../fixtures/tasks';
 
@@ -13,6 +13,7 @@ vi.mock('@/core/api/checklist', () => ({
 }));
 
 import { getTasks, createTask, completeTask } from '@/core/api/checklist';
+import { useSessionStore } from '@/core/auth/sessionStore';
 
 beforeEach(() => {
     vi.mocked(getTasks).mockResolvedValue({
@@ -222,5 +223,58 @@ describe('useChecklist', () => {
             });
             expect(result.current.isModalOpen).toBe(false);
         });
+    });
+});
+
+describe('useChecklist content language', () => {
+    const student = { id: "u1", firstName: "Lucas", lastName: "Martin", email: "l@example.com", avatar: null, avatarType: "emoji" as const };
+
+    afterEach(() => {
+        act(() => useSessionStore.setState({ user: null }));
+    });
+
+    it('reloads the tasks in the new language', async () => {
+        vi.mocked(getTasks).mockClear();
+        act(() => useSessionStore.setState({ user: { ...student, locale: 'fr' } }));
+        const { result } = renderHook(() => useChecklist('test-id'));
+        await waitFor(() => expect(result.current.totalCount).toBe(11));
+        expect(getTasks).toHaveBeenLastCalledWith('test-id', 'fr');
+
+        act(() => useSessionStore.setState({ user: { ...student, locale: 'en-GB' } }));
+
+        await waitFor(() => expect(getTasks).toHaveBeenLastCalledWith('test-id', 'en-GB'));
+        expect(getTasks).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe('useChecklist on another device', () => {
+    it('picks up the tasks ticked elsewhere when the tab is shown again', async () => {
+        const { result } = renderHook(() => useChecklist('test-id'));
+        await waitFor(() => expect(result.current.totalCount).toBe(11));
+        vi.mocked(getTasks).mockResolvedValue({
+            data: { data: TASKS.map((t, i) => ({ ...t, isCompleted: i === 0 })), message: 'ok' },
+        } as any);
+
+        act(() => {
+            document.dispatchEvent(new Event('visibilitychange'));
+        });
+
+        await waitFor(() => expect(result.current.completedCount).toBe(1));
+        expect(result.current.isLoading).toBe(false);
+    });
+
+    it('keeps the tasks it has when the refresh fails', async () => {
+        vi.mocked(getTasks).mockClear();
+        const { result } = renderHook(() => useChecklist('test-id'));
+        await waitFor(() => expect(result.current.totalCount).toBe(11));
+        vi.mocked(getTasks).mockRejectedValue(new Error('offline'));
+
+        act(() => {
+            document.dispatchEvent(new Event('visibilitychange'));
+        });
+
+        await waitFor(() => expect(getTasks).toHaveBeenCalledTimes(2));
+        expect(result.current.totalCount).toBe(11);
+        expect(result.current.error).toBeNull();
     });
 });

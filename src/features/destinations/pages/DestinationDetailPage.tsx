@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, MapPin } from "lucide-react";
-import { getDestination, getDestinationBudget, getDestinationGuide, type DestinationDetail } from "@/core/api/destinations";
+import { getDestination, type DestinationDetail } from "@/core/api/destinations";
 import { DestinationFactsList } from "../components/detail/DestinationFactsList";
 import { useAuth } from "@/contexts/AuthContext";
 import { BudgetBreakdown } from "@/features/budget/components/BudgetBreakdown";
+import { useDestinationBudget } from "@/features/budget/hooks/useDestinationBudget";
 import { GuideContent } from "@/features/guide/components/GuideContent";
+import { useDestinationGuide } from "@/features/guide/hooks/useDestinationGuide";
 
 export default function DestinationDetailPage() {
     const { id } = useParams<{ id: string }>();
@@ -14,19 +15,9 @@ export default function DestinationDetailPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const { isAuthenticated } = useAuth();
-    const budget = useQuery({
-        queryKey: ["budget", id],
-        queryFn: async () => (await getDestinationBudget(id!)).data.data,
-        // The API says whether reference data exists: no call (and no 404) otherwise.
-        enabled: !!id && !!destination?.hasBudget,
-        retry: false,
-    });
-    const guide = useQuery({
-        queryKey: ["guide", id],
-        queryFn: async () => (await getDestinationGuide(id!)).data.data,
-        enabled: !!id && !!destination?.hasGuide,
-        retry: false,
-    });
+    // The API says whether reference data exists: no call (and no 404) otherwise.
+    const budget = useDestinationBudget(id, "standard", { enabled: !!destination?.hasBudget, retry: false });
+    const guide = useDestinationGuide(id, { enabled: !!destination?.hasGuide, retry: false });
 
     useEffect(() => {
         if (!id) return;
@@ -40,7 +31,7 @@ export default function DestinationDetailPage() {
     if (isLoading) {
         return (
             <div className="flex min-h-screen items-center justify-center bg-background-light">
-                <p className="text-gray-400">Chargement…</p>
+                <p className="text-gray-500">Chargement…</p>
             </div>
         );
     }
@@ -96,7 +87,7 @@ export default function DestinationDetailPage() {
                         <section className="rounded-2xl bg-white p-8 shadow-md">
                             <h2 className="mb-4 text-2xl font-bold text-primary-dark">Guide de destination</h2>
                             {guide.isFetching ? (
-                                <p className="text-gray-400">Chargement…</p>
+                                <p className="text-gray-500">Chargement…</p>
                             ) : guide.data ? (
                                 <GuideContent guide={guide.data} />
                             ) : (
@@ -110,7 +101,7 @@ export default function DestinationDetailPage() {
                         <section className="rounded-2xl bg-white p-6 shadow-md">
                             <h2 className="mb-4 text-xl font-bold text-primary-dark">Coût de la vie</h2>
                             {budget.isFetching ? (
-                                <p className="text-gray-400">Chargement…</p>
+                                <p className="text-gray-500">Chargement…</p>
                             ) : budget.data ? (
                                 <BudgetBreakdown budget={budget.data} />
                             ) : (

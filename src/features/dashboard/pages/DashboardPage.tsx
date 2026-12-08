@@ -1,11 +1,15 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarClock, ClipboardCheck, Clock, Map, Wallet, type LucideIcon } from "lucide-react";
+import { CalendarClock, ClipboardCheck, Clock, FolderLock, Map, PlaneTakeoff, Star, Wallet, type LucideIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { getProgress } from "@/core/api/mobilities";
 import type { TimelineTask } from "@/core/api/timeline";
 import { useActiveMobility } from "@/core/hooks/useActiveMobility";
+import { useAiAccess } from "@/core/hooks/useAiAccess";
+import { useApiLocale } from "@/core/hooks/useApiLocale";
 import { useReference } from "@/core/hooks/useReference";
+import { DailyTipCard } from "../components/DailyTipCard";
 import { NoMobilityState } from "../components/NoMobilityState";
 
 // Visual style only: labels and figures come from the API.
@@ -17,11 +21,13 @@ const CATEGORY_COLORS: Record<TimelineTask["category"], string> = {
     practical: "#EC4899",
 };
 
-const QUICK_LINKS: { to: string; label: string; icon: LucideIcon }[] = [
-    { to: "/timeline", label: "Timeline", icon: Clock },
-    { to: "/checklist", label: "Checklist", icon: ClipboardCheck },
-    { to: "/budget", label: "Budget", icon: Wallet },
-    { to: "/guide", label: "Guide", icon: Map },
+const QUICK_LINKS: { to: string; labelKey: string; icon: LucideIcon; premium?: true }[] = [
+    { to: "/timeline", labelKey: "navbar.timeline", icon: Clock },
+    { to: "/checklist", labelKey: "navbar.checklist", icon: ClipboardCheck },
+    { to: "/documents", labelKey: "navbar.documents", icon: FolderLock },
+    { to: "/budget", labelKey: "navbar.budget", icon: Wallet },
+    { to: "/guide", labelKey: "navbar.guide", icon: Map },
+    { to: "/jourj", labelKey: "navbar.jourj", icon: PlaneTakeoff, premium: true },
 ];
 
 /** `days` is computed by the backend (TaskRead.daysUntilDeadline). */
@@ -36,19 +42,23 @@ export default function DashboardPage() {
     const { user } = useAuth();
     const { mobility, destination, isLoading, hasNoMobility } = useActiveMobility();
     const { mobilityTypeLabel } = useReference();
+    const { t } = useTranslation();
+    const premium = useAiAccess();
+    const locale = useApiLocale();
     const progress = useQuery({
-        queryKey: ["progress", mobility?.id],
-        queryFn: async () => (await getProgress(mobility!.id)).data.data,
+        queryKey: ["progress", mobility?.id, locale],
+        queryFn: async () => (await getProgress(mobility!.id, locale)).data.data,
         enabled: !!mobility,
-        // Tasks are completed from other pages that do not share this cache.
+        // Tasks are completed from other pages, or another device, that do not share this cache.
         staleTime: 0,
+        refetchOnWindowFocus: 'always',
     });
 
     if (hasNoMobility) {
         return <NoMobilityState message="Configure ta mobilité pour générer ton parcours de préparation." />;
     }
     if (isLoading || !mobility || progress.isLoading || !progress.data) {
-        return <p className="py-20 text-center text-gray-400">Chargement de ton tableau de bord…</p>;
+        return <p className="py-20 text-center text-gray-500">Chargement de ton tableau de bord…</p>;
     }
 
     const {
@@ -102,6 +112,8 @@ export default function DashboardPage() {
             </div>
 
             <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 lg:grid-cols-2">
+                <DailyTipCard mobilityId={mobility.id} />
+
                 <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
                     <div className="mb-4 flex items-center justify-between">
                         <h2 className="font-heading text-xl font-bold text-primary-dark">⚡ À faire en priorité</h2>
@@ -141,7 +153,7 @@ export default function DashboardPage() {
                             <li key={c.category}>
                                 <div className="mb-1 flex justify-between text-sm">
                                     <span className="text-gray-600">{c.label}</span>
-                                    <span className={c.done === c.total ? "font-semibold text-green-600" : "text-gray-500"}>
+                                    <span className={c.done === c.total ? "font-semibold text-green-700" : "text-gray-500"}>
                                         {c.done}/{c.total}
                                     </span>
                                 </div>
@@ -153,14 +165,20 @@ export default function DashboardPage() {
                     </ul>
                 </section>
 
-                <nav className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-2" aria-label="Accès rapides">
-                    {QUICK_LINKS.map(({ to, label, icon: Icon }) => (
+                <nav className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-2 lg:grid-cols-6" aria-label="Accès rapides">
+                    {QUICK_LINKS.map(({ to, labelKey, icon: Icon, premium: premiumOnly }) => (
                         <Link
                             key={to}
                             to={to}
                             className="flex items-center gap-3 rounded-xl bg-white p-4 font-semibold text-primary-dark shadow-sm ring-1 ring-slate-100 transition-colors hover:bg-gray-50"
                         >
-                            <Icon className="h-5 w-5 text-secondary" aria-hidden /> {label}
+                            <Icon className="h-5 w-5 text-secondary" aria-hidden /> {t(labelKey)}
+                            {premiumOnly && !premium && (
+                                <>
+                                    <Star className="ml-auto h-4 w-4 fill-secondary text-secondary" aria-hidden />
+                                    <span className="sr-only">(Premium)</span>
+                                </>
+                            )}
                         </Link>
                     ))}
                 </nav>

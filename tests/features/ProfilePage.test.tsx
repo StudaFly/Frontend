@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
@@ -15,6 +15,7 @@ const auth = vi.hoisted(() => ({
         avatar: "🚀",
         avatarType: "emoji" as const,
         cover: null,
+        locale: null as string | null,
     },
     updateUser: vi.fn(),
     logout: vi.fn(),
@@ -22,7 +23,13 @@ const auth = vi.hoisted(() => ({
 
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
-vi.mock("@/core/api/users", () => ({ updateMe: vi.fn(), deleteMe: vi.fn() }));
+vi.mock("@/core/api/users", () => ({
+    updateMe: vi.fn(),
+    deleteMe: vi.fn(),
+    exportMe: vi.fn(),
+    exportArchive: vi.fn(),
+    leaveOrganization: vi.fn(),
+}));
 vi.mock("@/core/hooks/useActiveMobility", () => ({
     useActiveMobility: () => ({
         mobility: {
@@ -38,7 +45,8 @@ vi.mock("@/core/hooks/useActiveMobility", () => ({
     }),
 }));
 
-import { deleteMe, updateMe } from "@/core/api/users";
+import { toast } from "sonner";
+import { deleteMe, exportArchive, updateMe } from "@/core/api/users";
 
 function renderProfilePage() {
     const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
@@ -115,5 +123,74 @@ describe("ProfilePage", () => {
         await user.click(screen.getByRole("button", { name: /supprimer mon compte/i }));
 
         expect(deleteMe).not.toHaveBeenCalled();
+    });
+
+    describe("content language", () => {
+        const languages = () => within(screen.getByRole("radiogroup", { name: "Langue du contenu" }));
+
+        it("shows French when the profile has no language", () => {
+            renderProfilePage();
+
+            expect(languages().getByRole("radio", { name: "Français" })).toHaveAttribute("aria-checked", "true");
+            expect(languages().getByRole("radio", { name: "English" })).toHaveAttribute("aria-checked", "false");
+            expect(screen.getByText("Les tâches déjà créées gardent leur langue.")).toBeInTheDocument();
+        });
+
+        it("saves the chosen language in the profile", async () => {
+            vi.mocked(updateMe).mockResolvedValue({ data: { data: { locale: "en-GB" } } } as never);
+            const user = userEvent.setup({ delay: null });
+            renderProfilePage();
+
+            await user.click(languages().getByRole("radio", { name: "English" }));
+
+            await waitFor(() => expect(auth.updateUser).toHaveBeenCalledWith({ locale: "en-GB" }));
+            expect(updateMe).toHaveBeenCalledWith({ locale: "en-GB" });
+            expect(toast.success).toHaveBeenCalledWith("Langue du contenu mise à jour");
+        });
+
+        it("does not call the API for the language already selected", async () => {
+            const user = userEvent.setup({ delay: null });
+            renderProfilePage();
+
+            await user.click(languages().getByRole("radio", { name: "Français" }));
+
+            expect(updateMe).not.toHaveBeenCalled();
+        });
+
+        it("shows an error when the API refuses", async () => {
+            vi.mocked(updateMe).mockRejectedValue(new Error("boom"));
+            const user = userEvent.setup({ delay: null });
+            renderProfilePage();
+
+            await user.click(languages().getByRole("radio", { name: "Español" }));
+
+            await waitFor(() => expect(toast.error).toHaveBeenCalled());
+            expect(auth.updateUser).not.toHaveBeenCalled();
+        });
+    });
+
+    it("downloads the ZIP archive of the data and documents", async () => {
+        const blob = new Blob(["zip"], { type: "application/zip" });
+        vi.mocked(exportArchive).mockResolvedValue({ blob, filename: "studafly-export-2027-01-15.zip" });
+        const createObjectURL = vi.fn(() => "blob:export");
+        Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() });
+        const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
+        renderProfilePage();
+
+        await userEvent.click(screen.getByRole("button", { name: "Exporter mes données (ZIP)" }));
+
+        await waitFor(() => expect(click).toHaveBeenCalled());
+        expect(createObjectURL).toHaveBeenCalledWith(blob);
+        expect((click.mock.instances[0] as unknown as HTMLAnchorElement).download).toBe("studafly-export-2027-01-15.zip");
+        click.mockRestore();
+    });
+
+    it("explains the export rate limit", async () => {
+        vi.mocked(exportArchive).mockRejectedValue({ isAxiosError: true, response: { status: 429, data: {} } });
+        renderProfilePage();
+
+        await userEvent.click(screen.getByRole("button", { name: "Exporter mes données (ZIP)" }));
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining("Réessaie dans une heure")));
     });
 });

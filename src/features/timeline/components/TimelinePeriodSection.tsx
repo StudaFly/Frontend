@@ -53,7 +53,7 @@ export function TimelinePeriodSection({
                     </span>
                     <ChevronDown
                         size={20}
-                        className={`text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                        className={`text-gray-500 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
                     />
                 </div>
             </button>

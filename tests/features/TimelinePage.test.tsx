@@ -39,24 +39,24 @@ const MOCK_MOBILITY = {
 // API-shaped fixtures (missing deadline → null, daysUntilDeadline computed by the backend)
 const RAW_TIMELINE_TASKS: (Omit<TimelineTask, 'deadline' | 'daysUntilDeadline'> & { deadline?: string })[] = [
     // six-months-before (3 events)
-    { id: 'e1', mobilityId: 'test-mobility-id', title: 'Dépôt du dossier Erasmus / bourse', description: 'Soumettre votre candidature.', category: 'admin', deadline: '2025-01-15', isCompleted: false, priority: 1 },
-    { id: 'e2', mobilityId: 'test-mobility-id', title: 'Recherche de logement', description: 'Commencer les recherches.', category: 'housing', deadline: '2025-01-20', isCompleted: false, priority: 1 },
-    { id: 'e3', mobilityId: 'test-mobility-id', title: 'Planification du budget global', description: 'Estimer les coûts.', category: 'finance', deadline: '2025-02-01', isCompleted: false, priority: 2 },
+    { id: 'e1', mobilityId: 'test-mobility-id', title: 'Dépôt du dossier Erasmus / bourse', description: 'Soumettre votre candidature.', category: 'admin', deadline: '2025-01-15', isCompleted: false, priority: 1, source: 'template' },
+    { id: 'e2', mobilityId: 'test-mobility-id', title: 'Recherche de logement', description: 'Commencer les recherches.', category: 'housing', deadline: '2025-01-20', isCompleted: false, priority: 1, source: 'template' },
+    { id: 'e3', mobilityId: 'test-mobility-id', title: 'Planification du budget global', description: 'Estimer les coûts.', category: 'finance', deadline: '2025-02-01', isCompleted: false, priority: 2, source: 'template' },
     // three-months-before (4 events)
-    { id: 'e4', mobilityId: 'test-mobility-id', title: 'Demande de visa', description: 'Déposer le dossier.', category: 'admin', deadline: '2025-04-01', isCompleted: false, priority: 1 },
-    { id: 'e5', mobilityId: 'test-mobility-id', title: 'Signature du contrat de logement', description: 'Finaliser le bail.', category: 'housing', deadline: '2025-04-15', isCompleted: false, priority: 1 },
-    { id: 'e6', mobilityId: 'test-mobility-id', title: 'Demande CEAM', description: "Demander la Carte Européenne d'Assurance Maladie.", category: 'health', deadline: '2025-05-01', isCompleted: false, priority: 1 },
-    { id: 'e7', mobilityId: 'test-mobility-id', title: 'Ouverture compte bancaire international', description: 'Souscrire à une carte.', category: 'finance', deadline: '2025-05-15', isCompleted: false, priority: 2 },
+    { id: 'e4', mobilityId: 'test-mobility-id', title: 'Demande de visa', description: 'Déposer le dossier.', category: 'admin', deadline: '2025-04-01', isCompleted: false, priority: 1, source: 'template' },
+    { id: 'e5', mobilityId: 'test-mobility-id', title: 'Signature du contrat de logement', description: 'Finaliser le bail.', category: 'housing', deadline: '2025-04-15', isCompleted: false, priority: 1, source: 'template' },
+    { id: 'e6', mobilityId: 'test-mobility-id', title: 'Demande CEAM', description: "Demander la Carte Européenne d'Assurance Maladie.", category: 'health', deadline: '2025-05-01', isCompleted: false, priority: 1, source: 'template' },
+    { id: 'e7', mobilityId: 'test-mobility-id', title: 'Ouverture compte bancaire international', description: 'Souscrire à une carte.', category: 'finance', deadline: '2025-05-15', isCompleted: false, priority: 2, source: 'template' },
     // one-month-before (4 events)
-    { id: 'e8', mobilityId: 'test-mobility-id', title: "Achat du billet d'avion", description: 'Comparer et réserver.', category: 'practical', deadline: '2025-07-01', isCompleted: false, priority: 2 },
-    { id: 'e9', mobilityId: 'test-mobility-id', title: 'Stock de médicaments essentiels', description: 'Préparer une pharmacie.', category: 'health', deadline: '2025-07-15', isCompleted: false, priority: 2 },
-    { id: 'e10', mobilityId: 'test-mobility-id', title: 'Souscription assurance voyage', description: 'Vérifier la couverture.', category: 'health', deadline: '2025-08-01', isCompleted: false, priority: 3 },
-    { id: 'e11', mobilityId: 'test-mobility-id', title: 'Préparation des valises', description: 'Faire une liste.', category: 'practical', deadline: '2025-08-15', isCompleted: false, priority: 2 },
+    { id: 'e8', mobilityId: 'test-mobility-id', title: "Achat du billet d'avion", description: 'Comparer et réserver.', category: 'practical', deadline: '2025-07-01', isCompleted: false, priority: 2, source: 'template' },
+    { id: 'e9', mobilityId: 'test-mobility-id', title: 'Stock de médicaments essentiels', description: 'Préparer une pharmacie.', category: 'health', deadline: '2025-07-15', isCompleted: false, priority: 2, source: 'template' },
+    { id: 'e10', mobilityId: 'test-mobility-id', title: 'Souscription assurance voyage', description: 'Vérifier la couverture.', category: 'health', deadline: '2025-08-01', isCompleted: false, priority: 3, source: 'template' },
+    { id: 'e11', mobilityId: 'test-mobility-id', title: 'Préparation des valises', description: 'Faire une liste.', category: 'practical', deadline: '2025-08-15', isCompleted: false, priority: 2, source: 'template' },
     // after-arrival (4 events, no deadline)
-    { id: 'e12', mobilityId: 'test-mobility-id', title: "Inscription à l'université d'accueil", description: "Finaliser l'inscription.", category: 'admin', isCompleted: false, priority: 1 },
-    { id: 'e13', mobilityId: 'test-mobility-id', title: 'Achat SIM locale', description: 'Souscrire à un forfait.', category: 'practical', isCompleted: false, priority: 2 },
-    { id: 'e14', mobilityId: 'test-mobility-id', title: 'Inventaire du logement', description: "Réaliser l'état des lieux.", category: 'housing', isCompleted: false, priority: 3 },
-    { id: 'e15', mobilityId: 'test-mobility-id', title: 'Découverte du quartier et du campus', description: 'Repérer les commerces.', category: 'practical', isCompleted: false, priority: 3 },
+    { id: 'e12', mobilityId: 'test-mobility-id', title: "Inscription à l'université d'accueil", description: "Finaliser l'inscription.", category: 'admin', isCompleted: false, priority: 1, source: 'template' },
+    { id: 'e13', mobilityId: 'test-mobility-id', title: 'Achat SIM locale', description: 'Souscrire à un forfait.', category: 'practical', isCompleted: false, priority: 2, source: 'template' },
+    { id: 'e14', mobilityId: 'test-mobility-id', title: 'Inventaire du logement', description: "Réaliser l'état des lieux.", category: 'housing', isCompleted: false, priority: 3, source: 'template' },
+    { id: 'e15', mobilityId: 'test-mobility-id', title: 'Découverte du quartier et du campus', description: 'Repérer les commerces.', category: 'practical', isCompleted: false, priority: 3, source: 'template' },
 ];
 const MOCK_TIMELINE_TASKS: TimelineTask[] = RAW_TIMELINE_TASKS.map((task) => ({
     ...task,

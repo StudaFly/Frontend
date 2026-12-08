@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
-import { Edit2, Trash2 } from "lucide-react";
+import { Download, Edit2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth, type User } from "@/contexts/AuthContext";
 import { toSessionUser } from "@/contexts/sessionUser";
-import { getApiErrorMessage } from "@/core/api/errors";
-import { deleteMe, updateMe } from "@/core/api/users";
+import { getApiErrorMessage, getApiErrorStatus } from "@/core/api/errors";
+import { deleteMe, exportArchive, updateMe } from "@/core/api/users";
 import { useActiveMobility } from "@/core/hooks/useActiveMobility";
 import { useReference } from "@/core/hooks/useReference";
 import { ProfileCover } from "../components/ProfileCover";
 import { ProfileAvatar } from "../components/ProfileAvatar";
 import { PersonalInfoCard } from "../components/PersonalInfoCard";
 import { MobilityProjectCard } from "../components/MobilityProjectCard";
+import { MyOrganizationCard } from "../components/MyOrganizationCard";
+import { ContentLanguageCard } from "../components/ContentLanguageCard";
 
 export default function ProfilePage() {
     const navigate = useNavigate();
@@ -20,6 +22,7 @@ export default function ProfilePage() {
     const { mobility, destination, isLoading: isMobilityLoading } = useActiveMobility();
     const { avatarEmojis } = useReference();
     const [isEditing, setIsEditing] = useState(false);
+    const [exporting, setExporting] = useState(false);
     const [draft, setDraft] = useState<User | null>(user);
 
     const save = useMutation({
@@ -43,7 +46,7 @@ export default function ProfilePage() {
         mutationFn: deleteMe,
         onSuccess: () => {
             logout();
-            toast.success("Ton compte a été supprimé.");
+            toast.success("Ta demande est enregistrée : ton compte sera supprimé dans 30 jours.");
             navigate("/");
         },
         onError: (err) => toast.error(getApiErrorMessage(err, "Impossible de supprimer le compte")),
@@ -62,7 +65,7 @@ export default function ProfilePage() {
     const confirmDelete = () => {
         if (
             window.confirm(
-                "Supprimer définitivement ton compte ? Ta mobilité et toutes tes tâches seront effacées. Cette action est irréversible.",
+                "Supprimer ton compte ? Tu seras déconnecté·e tout de suite et tes données (mobilité, tâches, documents) seront effacées définitivement dans 30 jours.",
             )
         ) {
             removeAccount.mutate();
@@ -70,6 +73,28 @@ export default function ProfilePage() {
     };
 
     const shown = isEditing ? draft : user;
+
+    /** RGPD: one ZIP with the data (JSON, readable) and the decrypted documents. */
+    const downloadExport = async () => {
+        setExporting(true);
+        try {
+            const { blob, filename } = await exportArchive();
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = filename;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 0);
+        } catch (err) {
+            toast.error(
+                getApiErrorStatus(err) === 429
+                    ? "Tu as déjà exporté tes données plusieurs fois récemment. Réessaie dans une heure."
+                    : getApiErrorMessage(err, "Impossible d'exporter tes données"),
+            );
+        } finally {
+            setExporting(false);
+        }
+    };
 
     return (
         <div className="min-h-[calc(100vh-100px)] bg-gray-50 pb-12">
@@ -98,13 +123,13 @@ export default function ProfilePage() {
                                             aria-label="Prénom"
                                             value={draft.firstName}
                                             onChange={(e) => update("firstName", e.target.value)}
-                                            className="w-36 rounded-md border border-gray-300 px-3 py-1.5 font-heading text-xl font-bold focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary"
+                                            className="w-36 rounded-md border border-gray-500 px-3 py-1.5 font-heading text-xl font-bold focus:border-primary-light focus:outline-none focus:ring-1 focus:ring-primary-light"
                                         />
                                         <input
                                             aria-label="Nom"
                                             value={draft.lastName}
                                             onChange={(e) => update("lastName", e.target.value)}
-                                            className="w-36 rounded-md border border-gray-300 px-3 py-1.5 font-heading text-xl font-bold focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary"
+                                            className="w-36 rounded-md border border-gray-500 px-3 py-1.5 font-heading text-xl font-bold focus:border-primary-light focus:outline-none focus:ring-1 focus:ring-primary-light"
                                         />
                                     </div>
                                 ) : (
@@ -180,15 +205,32 @@ export default function ProfilePage() {
                     <MobilityProjectCard mobility={mobility} destination={destination} isLoading={isMobilityLoading} />
                 </div>
 
+                <div className="mt-6">
+                    <MyOrganizationCard />
+                </div>
+
+                <div className="mt-6">
+                    <ContentLanguageCard />
+                </div>
+
                 <section className="mt-10 rounded-2xl border border-red-200 bg-white p-6">
                     <h2 className="font-heading text-lg font-bold text-red-700">Zone de danger</h2>
                     <p className="mt-1 text-sm text-gray-600">
-                        La suppression du compte efface toutes tes données (RGPD). Elle est définitive.
+                        Tu peux télécharger toutes tes données (RGPD) : une archive ZIP avec tes informations et tes documents déchiffrés. La suppression du compte te déconnecte tout de suite ; tes données sont effacées définitivement 30 jours plus tard.
                     </p>
+                    <button
+                        onClick={downloadExport}
+                        disabled={exporting}
+                        aria-busy={exporting}
+                        className="mt-4 mr-3 inline-flex items-center gap-2 rounded-lg border border-gray-500 px-4 py-2 font-semibold text-primary-dark hover:bg-gray-50 disabled:opacity-60"
+                    >
+                        <Download className="h-4 w-4" aria-hidden />
+                        {exporting ? "Préparation de l'archive…" : "Exporter mes données (ZIP)"}
+                    </button>
                     <button
                         onClick={confirmDelete}
                         disabled={removeAccount.isPending}
-                        className="mt-4 flex items-center gap-2 rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                        className="mt-4 inline-flex items-center gap-2 rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
                     >
                         <Trash2 className="h-4 w-4" aria-hidden />
                         Supprimer mon compte

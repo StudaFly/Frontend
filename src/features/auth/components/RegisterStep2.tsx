@@ -34,7 +34,7 @@ export function RegisterStep2({ formData, updateForm, onBack, onSubmit }: Regist
                     onChange={updateForm("lastName")}
                     placeholder="Dupont"
                     required
-                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-secondary"
+                    className="w-full rounded-lg border border-gray-500 bg-white px-4 py-3 text-gray-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-primary-light"
                 />
             </div>
 
