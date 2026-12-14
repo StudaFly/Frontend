@@ -36,8 +36,8 @@ export const resetPassword = (payload: { token: string; newPassword: string }) =
 export const oauthGoogle = (payload: { code: string } | { idToken: string }) =>
     apiClient.post<AuthResponse>('/auth/oauth/google', payload);
 
-// Not implemented by the backend yet (501).
-export const oauthMicrosoft = (payload: { token: string }) =>
+/** MSAL popup: ID token issued for the Entra ID app registration (any tenant). */
+export const oauthMicrosoft = (payload: { idToken: string }) =>
     apiClient.post<AuthResponse>('/auth/oauth/microsoft', payload);
 
 /** Sign in with Apple JS popup: identity token, authorization code and the raw nonce. */

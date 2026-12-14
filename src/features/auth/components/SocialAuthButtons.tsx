@@ -1,6 +1,6 @@
-import { toast } from "sonner";
 import { useAppleSignIn } from "../hooks/useAppleSignIn";
 import { useGoogleSignIn } from "../hooks/useGoogleSignIn";
+import { useMicrosoftSignIn } from "../hooks/useMicrosoftSignIn";
 
 function GoogleIcon() {
     return (
@@ -35,11 +35,10 @@ function MicrosoftIcon() {
 const SOCIAL_BUTTON_CLASS =
     "flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50";
 
-const COMING_SOON_MESSAGE = "Cette méthode de connexion arrive bientôt.";
-
 export function SocialAuthButtons() {
     const { signInWithGoogle, isLoading: isGoogleLoading } = useGoogleSignIn();
     const { signInWithApple, isLoading: isAppleLoading } = useAppleSignIn();
+    const { signInWithMicrosoft, isLoading: isMicrosoftLoading } = useMicrosoftSignIn();
 
     return (
         <div className="grid grid-cols-3 gap-3">
@@ -63,7 +62,13 @@ export function SocialAuthButtons() {
                 <AppleIcon />
                 Apple
             </button>
-            <button type="button" className={SOCIAL_BUTTON_CLASS} onClick={() => toast.info(COMING_SOON_MESSAGE)}>
+            <button
+                type="button"
+                className={SOCIAL_BUTTON_CLASS}
+                onClick={signInWithMicrosoft}
+                disabled={isMicrosoftLoading}
+                aria-busy={isMicrosoftLoading}
+            >
                 <MicrosoftIcon />
                 Microsoft
             </button>

@@ -89,6 +89,13 @@
             "side_subtitle": "Your personalized timeline is waiting for you",
             "side_alt": "Happy student"
         },
+        "microsoft": {
+            "welcome_new": "Welcome to StudaFly! Describe your mobility to get started.",
+            "popup_blocked": "Unable to open the Microsoft window. Allow pop-ups for this site.",
+            "not_configured": "Microsoft sign-in is not configured.",
+            "failed": "Microsoft sign-in failed.",
+            "email_not_verified": "The email of your school account is not verified. Use a personal Microsoft account or another sign-in method."
+        },
         "register": {
             "password_mismatch": "Passwords do not match.",
             "creating_account": "Creating your account...",
